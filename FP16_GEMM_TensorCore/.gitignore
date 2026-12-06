@@ -1,0 +1,8 @@
+# 编译产物（由各目录的 *_run.sh / run_gemm.sh 重新生成）
+FP16_GEMM_TensorCore_test
+*_profile_once
+
+# Nsight Compute 原始报告（体积大，按 README 重新采集）
+*.ncu-rep
+
+.DS_Store
