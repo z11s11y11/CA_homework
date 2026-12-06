@@ -8,6 +8,7 @@
 | --- | --- |
 | [`FP16_GEMM_TensorCore/`](./FP16_GEMM_TensorCore/) | 在 Tensor Core 上逐步优化的 FP16 GEMM（v1–v8），并与 cuBLAS、CUTLASS 对照 |
 | [`gem-5/`](./gem-5/) | gem5 模拟器源码，含环境配置与编译步骤（见 [`gem-5/README.md`](./gem-5/README.md)） |
+| [`AI4Research/`](./AI4Research/) | 高等计算机体系结构 2026 大作业要求与实验指导材料 |
 
 ## 环境
 
