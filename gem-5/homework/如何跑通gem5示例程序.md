@@ -367,8 +367,8 @@ gem5 编译时单个编译单元内存占用较高，内存小的机器把 `-j` 
 **Q6：磁盘会不会不够？**
 编译产物（`build/`）会占几 GB 到十几 GB，`ALL` 最大。清理可用 `scons -c build/X86`，或直接删 `build/` 下不再需要的目标（下次编译会重来）。
 
-**Q7：报错 `Error: ISA X86 not supported` / 跑 ARM 示例失败**
-用 `build/X86/gem5.opt` 跑 `simple-arm.py` 会失败，因为该构建只含 x86。改用 `build/ALL/gem5.opt` 或单独 `scons build/ARM/gem5.opt`。
+**Q7：用 `build/X86/gem5.opt` 跑 ARM 示例失败**
+实际报错是 `NameError: name 'ArmTimingSimpleCPU' is not defined` —— 该构建只编了 x86，`m5.objects` 里没有 ARM 的 SimObject 类。改用 `build/ALL/gem5.opt` 或单独 `scons build/ARM/gem5.opt`。原理见 [`gem5构建产物与运行模式说明.md`](./gem5构建产物与运行模式说明.md)。
 
 **Q8：`Exiting @ tick ...` 那行的 cause 含义**
 - `because exiting with last active thread context` → 客户程序正常退出（**成功**）
@@ -386,6 +386,7 @@ gem5 编译时单个编译单元内存占用较高，内存小的机器把 `-j` 
 | 文件 | 作用 |
 | --- | --- |
 | `如何跑通gem5示例程序.md` | 本文档 |
+| `gem5构建产物与运行模式说明.md` | 概念说明：`build/<ISA>/gem5.opt` 是什么、SE 与 FS 模式的区别与选型 |
 | `run_hello.sh` | 一键跑通脚本：检查编译产物 → 跑 `simple.py` → 校验 `Hello world!` → 日志存到 `logs/` |
 | `run_my_program.py` | 参数化的 SE 模式配置，用来跑自己的 x86 可执行文件 |
 | `hello.c` | 示例 C 程序（`gcc hello.c -o hello -static`） |
