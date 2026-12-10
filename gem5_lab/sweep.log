@@ -1,0 +1,85 @@
+############ A. 缓存层次对 baseline 的影响 ############
+----------------------------------------------------------------
+[run] gemm_baseline__nocache__TimingSimple
+[cmd] /home/zhangshuyi/CA_homework/gem-5/build/ALL/gem5.opt --outdir=/home/zhangshuyi/CA_homework/gem5_lab/results/gemm_baseline__nocache__TimingSimple /home/zhangshuyi/CA_homework/gem5_lab/configs/run_gemm.py --binary /home/zhangshuyi/CA_homework/gem5_lab/bin/gemm_baseline --cpu TimingSimple --l1d_size 0 --l2_size 0 --l3_size 0
+[ok ] checksum 与原生一致: 458.529855420813
+----------------------------------------------------------------
+[run] gemm_baseline__l1_32k_l2_256k__TimingSimple
+[cmd] /home/zhangshuyi/CA_homework/gem-5/build/ALL/gem5.opt --outdir=/home/zhangshuyi/CA_homework/gem5_lab/results/gemm_baseline__l1_32k_l2_256k__TimingSimple /home/zhangshuyi/CA_homework/gem5_lab/configs/run_gemm.py --binary /home/zhangshuyi/CA_homework/gem5_lab/bin/gemm_baseline --cpu TimingSimple --l1d_size 32KiB --l1i_size 32KiB --l1_assoc 8 --l2_size 256KiB --l2_assoc 8 --l3_size 0
+[ok ] checksum 与原生一致: 458.529855420813
+----------------------------------------------------------------
+[run] gemm_baseline__l1_32k_l2_512k_l3_4m__TimingSimple
+[cmd] /home/zhangshuyi/CA_homework/gem-5/build/ALL/gem5.opt --outdir=/home/zhangshuyi/CA_homework/gem5_lab/results/gemm_baseline__l1_32k_l2_512k_l3_4m__TimingSimple /home/zhangshuyi/CA_homework/gem5_lab/configs/run_gemm.py --binary /home/zhangshuyi/CA_homework/gem5_lab/bin/gemm_baseline --cpu TimingSimple --l1d_size 32KiB --l1i_size 32KiB --l1_assoc 8 --l2_size 512KiB --l2_assoc 8 --l3_size 4MiB --l3_assoc 16
+[ok ] checksum 与原生一致: 458.529855420813
+----------------------------------------------------------------
+[run] gemm_baseline__l1_64k_l2_1m_l3_8m__TimingSimple
+[cmd] /home/zhangshuyi/CA_homework/gem-5/build/ALL/gem5.opt --outdir=/home/zhangshuyi/CA_homework/gem5_lab/results/gemm_baseline__l1_64k_l2_1m_l3_8m__TimingSimple /home/zhangshuyi/CA_homework/gem5_lab/configs/run_gemm.py --binary /home/zhangshuyi/CA_homework/gem5_lab/bin/gemm_baseline --cpu TimingSimple --l1d_size 64KiB --l1i_size 32KiB --l1_assoc 8 --l2_size 1MiB --l2_assoc 8 --l3_size 8MiB --l3_assoc 16
+[ok ] checksum 与原生一致: 458.529855420813
+############ B. 软件优化（固定缓存层次） ############
+----------------------------------------------------------------
+[run] gemm_looporder__l1_32k_l2_512k_l3_4m__TimingSimple
+[cmd] /home/zhangshuyi/CA_homework/gem-5/build/ALL/gem5.opt --outdir=/home/zhangshuyi/CA_homework/gem5_lab/results/gemm_looporder__l1_32k_l2_512k_l3_4m__TimingSimple /home/zhangshuyi/CA_homework/gem5_lab/configs/run_gemm.py --binary /home/zhangshuyi/CA_homework/gem5_lab/bin/gemm_looporder --cpu TimingSimple --l1d_size 32KiB --l2_size 512KiB --l3_size 4MiB
+[ok ] checksum 与原生一致: 458.529855420813
+----------------------------------------------------------------
+[run] gemm_blocked__l1_32k_l2_512k_l3_4m__TimingSimple
+[cmd] /home/zhangshuyi/CA_homework/gem-5/build/ALL/gem5.opt --outdir=/home/zhangshuyi/CA_homework/gem5_lab/results/gemm_blocked__l1_32k_l2_512k_l3_4m__TimingSimple /home/zhangshuyi/CA_homework/gem5_lab/configs/run_gemm.py --binary /home/zhangshuyi/CA_homework/gem5_lab/bin/gemm_blocked --cpu TimingSimple --l1d_size 32KiB --l2_size 512KiB --l3_size 4MiB
+[ok ] checksum 与原生一致: 458.529855420813
+############ C. 替换策略对比 ############
+----------------------------------------------------------------
+[run] gemm_blocked__l3_4m_rpRandom__TimingSimple
+[cmd] /home/zhangshuyi/CA_homework/gem-5/build/ALL/gem5.opt --outdir=/home/zhangshuyi/CA_homework/gem5_lab/results/gemm_blocked__l3_4m_rpRandom__TimingSimple /home/zhangshuyi/CA_homework/gem5_lab/configs/run_gemm.py --binary /home/zhangshuyi/CA_homework/gem5_lab/bin/gemm_blocked --cpu TimingSimple --l1d_size 32KiB --l2_size 512KiB --l3_size 4MiB --l2_rp Random --l3_rp Random
+[ok ] checksum 与原生一致: 458.529855420813
+----------------------------------------------------------------
+[run] gemm_blocked__l3_4m_rpRRIP__TimingSimple
+[cmd] /home/zhangshuyi/CA_homework/gem-5/build/ALL/gem5.opt --outdir=/home/zhangshuyi/CA_homework/gem5_lab/results/gemm_blocked__l3_4m_rpRRIP__TimingSimple /home/zhangshuyi/CA_homework/gem5_lab/configs/run_gemm.py --binary /home/zhangshuyi/CA_homework/gem5_lab/bin/gemm_blocked --cpu TimingSimple --l1d_size 32KiB --l2_size 512KiB --l3_size 4MiB --l2_rp RRIP --l3_rp RRIP
+[ok ] checksum 与原生一致: 458.529855420813
+----------------------------------------------------------------
+[run] gemm_blocked__l3_4m_rpBRRIP__TimingSimple
+[cmd] /home/zhangshuyi/CA_homework/gem-5/build/ALL/gem5.opt --outdir=/home/zhangshuyi/CA_homework/gem5_lab/results/gemm_blocked__l3_4m_rpBRRIP__TimingSimple /home/zhangshuyi/CA_homework/gem5_lab/configs/run_gemm.py --binary /home/zhangshuyi/CA_homework/gem5_lab/bin/gemm_blocked --cpu TimingSimple --l1d_size 32KiB --l2_size 512KiB --l3_size 4MiB --l2_rp BRRIP --l3_rp BRRIP
+[ok ] checksum 与原生一致: 458.529855420813
+----------------------------------------------------------------
+[run] gemm_blocked__l3_4m_rpFIFO__TimingSimple
+[cmd] /home/zhangshuyi/CA_homework/gem-5/build/ALL/gem5.opt --outdir=/home/zhangshuyi/CA_homework/gem5_lab/results/gemm_blocked__l3_4m_rpFIFO__TimingSimple /home/zhangshuyi/CA_homework/gem5_lab/configs/run_gemm.py --binary /home/zhangshuyi/CA_homework/gem5_lab/bin/gemm_blocked --cpu TimingSimple --l1d_size 32KiB --l2_size 512KiB --l3_size 4MiB --l2_rp FIFO --l3_rp FIFO
+[ok ] checksum 与原生一致: 458.529855420813
+############ D. L1D 容量与相联度扫描 ############
+----------------------------------------------------------------
+[run] gemm_blocked__l1d8k__TimingSimple
+[cmd] /home/zhangshuyi/CA_homework/gem-5/build/ALL/gem5.opt --outdir=/home/zhangshuyi/CA_homework/gem5_lab/results/gemm_blocked__l1d8k__TimingSimple /home/zhangshuyi/CA_homework/gem5_lab/configs/run_gemm.py --binary /home/zhangshuyi/CA_homework/gem5_lab/bin/gemm_blocked --cpu TimingSimple --l1d_size 8KiB --l1_assoc 8 --l2_size 512KiB --l3_size 4MiB
+[ok ] checksum 与原生一致: 458.529855420813
+----------------------------------------------------------------
+[run] gemm_blocked__l1d16k__TimingSimple
+[cmd] /home/zhangshuyi/CA_homework/gem-5/build/ALL/gem5.opt --outdir=/home/zhangshuyi/CA_homework/gem5_lab/results/gemm_blocked__l1d16k__TimingSimple /home/zhangshuyi/CA_homework/gem5_lab/configs/run_gemm.py --binary /home/zhangshuyi/CA_homework/gem5_lab/bin/gemm_blocked --cpu TimingSimple --l1d_size 16KiB --l1_assoc 8 --l2_size 512KiB --l3_size 4MiB
+[ok ] checksum 与原生一致: 458.529855420813
+----------------------------------------------------------------
+[run] gemm_blocked__l1d64k__TimingSimple
+[cmd] /home/zhangshuyi/CA_homework/gem-5/build/ALL/gem5.opt --outdir=/home/zhangshuyi/CA_homework/gem5_lab/results/gemm_blocked__l1d64k__TimingSimple /home/zhangshuyi/CA_homework/gem5_lab/configs/run_gemm.py --binary /home/zhangshuyi/CA_homework/gem5_lab/bin/gemm_blocked --cpu TimingSimple --l1d_size 64KiB --l1_assoc 8 --l2_size 512KiB --l3_size 4MiB
+[ok ] checksum 与原生一致: 458.529855420813
+----------------------------------------------------------------
+[run] gemm_blocked__l1d128k__TimingSimple
+[cmd] /home/zhangshuyi/CA_homework/gem-5/build/ALL/gem5.opt --outdir=/home/zhangshuyi/CA_homework/gem5_lab/results/gemm_blocked__l1d128k__TimingSimple /home/zhangshuyi/CA_homework/gem5_lab/configs/run_gemm.py --binary /home/zhangshuyi/CA_homework/gem5_lab/bin/gemm_blocked --cpu TimingSimple --l1d_size 128KiB --l1_assoc 8 --l2_size 512KiB --l3_size 4MiB
+[ok ] checksum 与原生一致: 458.529855420813
+----------------------------------------------------------------
+[run] gemm_blocked__l1d32k_assoc1__TimingSimple
+[cmd] /home/zhangshuyi/CA_homework/gem-5/build/ALL/gem5.opt --outdir=/home/zhangshuyi/CA_homework/gem5_lab/results/gemm_blocked__l1d32k_assoc1__TimingSimple /home/zhangshuyi/CA_homework/gem5_lab/configs/run_gemm.py --binary /home/zhangshuyi/CA_homework/gem5_lab/bin/gemm_blocked --cpu TimingSimple --l1d_size 32KiB --l1_assoc 1 --l2_size 512KiB --l3_size 4MiB
+[ok ] checksum 与原生一致: 458.529855420813
+----------------------------------------------------------------
+[run] gemm_blocked__l1d32k_assoc2__TimingSimple
+[cmd] /home/zhangshuyi/CA_homework/gem-5/build/ALL/gem5.opt --outdir=/home/zhangshuyi/CA_homework/gem5_lab/results/gemm_blocked__l1d32k_assoc2__TimingSimple /home/zhangshuyi/CA_homework/gem5_lab/configs/run_gemm.py --binary /home/zhangshuyi/CA_homework/gem5_lab/bin/gemm_blocked --cpu TimingSimple --l1d_size 32KiB --l1_assoc 2 --l2_size 512KiB --l3_size 4MiB
+[ok ] checksum 与原生一致: 458.529855420813
+############ E. CPU 模型对比 ############
+----------------------------------------------------------------
+[run] gemm_baseline__l1_32k_l2_512k_l3_4m__O3
+[cmd] /home/zhangshuyi/CA_homework/gem-5/build/ALL/gem5.opt --outdir=/home/zhangshuyi/CA_homework/gem5_lab/results/gemm_baseline__l1_32k_l2_512k_l3_4m__O3 /home/zhangshuyi/CA_homework/gem5_lab/configs/run_gemm.py --binary /home/zhangshuyi/CA_homework/gem5_lab/bin/gemm_baseline --cpu O3 --l1d_size 32KiB --l2_size 512KiB --l3_size 4MiB
+[ok ] checksum 与原生一致: 458.529855420813
+----------------------------------------------------------------
+[run] gemm_blocked__l1_32k_l2_512k_l3_4m__O3
+[cmd] /home/zhangshuyi/CA_homework/gem-5/build/ALL/gem5.opt --outdir=/home/zhangshuyi/CA_homework/gem5_lab/results/gemm_blocked__l1_32k_l2_512k_l3_4m__O3 /home/zhangshuyi/CA_homework/gem5_lab/configs/run_gemm.py --binary /home/zhangshuyi/CA_homework/gem5_lab/bin/gemm_blocked --cpu O3 --l1d_size 32KiB --l2_size 512KiB --l3_size 4MiB
+[ok ] checksum 与原生一致: 458.529855420813
+############ F. 软硬结合 ############
+----------------------------------------------------------------
+[run] gemm_blocked__l1_64k_l2_1m_l3_8m__TimingSimple
+[cmd] /home/zhangshuyi/CA_homework/gem-5/build/ALL/gem5.opt --outdir=/home/zhangshuyi/CA_homework/gem5_lab/results/gemm_blocked__l1_64k_l2_1m_l3_8m__TimingSimple /home/zhangshuyi/CA_homework/gem5_lab/configs/run_gemm.py --binary /home/zhangshuyi/CA_homework/gem5_lab/bin/gemm_blocked --cpu TimingSimple --l1d_size 64KiB --l1i_size 32KiB --l1_assoc 8 --l2_size 1MiB --l2_assoc 8 --l3_size 8MiB --l3_assoc 16
+[ok ] checksum 与原生一致: 458.529855420813
+
+############ 汇总 ############
+没有找到可解析的 stats.txt：/home/zhangshuyi/CA_homework/gem5_lab/results

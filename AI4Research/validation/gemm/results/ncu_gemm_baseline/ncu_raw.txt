@@ -1,0 +1,61 @@
+==PROF== Connected to process 2433589 (/home/zhangshuyi/CA_homework/AI4Research/validation/gemm/build/gemm_baseline)
+==PROF== Profiling "gemm_naive(const float *, const float *, float *, int, int, int)": 0%....50%....100% - 7 passes
+time_ms=63.491585 gflops=2164.68 checksum=-0.002919 M=4096 N=4096 K=4096
+==PROF== Disconnected from process 2433589
+[2433589] gemm_baseline@127.0.0.1
+  gemm_naive(const float *, const float *, float *, int, int, int) (256, 256, 1)x(16, 16, 1), Device 0, CC 8.6, Invocations 1
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ----------- -------------- -------------- --------------
+    Metric Name             Metric Unit        Minimum        Maximum        Average
+    ----------------------- ----------- -------------- -------------- --------------
+    DRAM Frequency                  Ghz           7.59           7.59           7.59
+    SM Frequency                    Ghz           1.41           1.41           1.41
+    Elapsed Cycles                cycle 103,762,785.00 103,762,785.00 103,762,785.00
+    Memory Throughput                 %          98.59          98.59          98.59
+    DRAM Throughput                   %          32.85          32.85          32.85
+    Duration                         ms          73.59          73.59          73.59
+    L1/TEX Cache Throughput           %          98.66          98.66          98.66
+    L2 Cache Throughput               %          23.34          23.34          23.34
+    SM Active Cycles              cycle 103,687,729.69 103,687,729.69 103,687,729.69
+    Compute (SM) Throughput           %          98.59          98.59          98.59
+    ----------------------- ----------- -------------- -------------- --------------
+
+    Section: Launch Statistics
+    -------------------------------- --------------- ------------- ------------- -------------
+    Metric Name                          Metric Unit       Minimum       Maximum       Average
+    -------------------------------- --------------- ------------- ------------- -------------
+    Block Size                                              256.00        256.00        256.00
+    Grid Size                                            65,536.00     65,536.00     65,536.00
+    Registers Per Thread             register/thread         40.00         40.00         40.00
+    Shared Memory Configuration Size           Kbyte          8.19          8.19          8.19
+    Driver Shared Memory Per Block       Kbyte/block          1.02          1.02          1.02
+    Dynamic Shared Memory Per Block       byte/block          0.00          0.00          0.00
+    Static Shared Memory Per Block        byte/block          0.00          0.00          0.00
+    # SMs                                         SM         84.00         84.00         84.00
+    Stack Size                                            1,024.00      1,024.00      1,024.00
+    Threads                                   thread 16,777,216.00 16,777,216.00 16,777,216.00
+    # TPCs                                                   42.00         42.00         42.00
+    Uses Green Context                                        0.00          0.00          0.00
+    Waves Per SM                                            130.03        130.03        130.03
+    -------------------------------- --------------- ------------- ------------- -------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------- ------- -------
+    Metric Name                     Metric Unit Minimum Maximum Average
+    ------------------------------- ----------- ------- ------- -------
+    Block Limit SM                        block   16.00   16.00   16.00
+    Block Limit Registers                 block    6.00    6.00    6.00
+    Block Limit Shared Mem                block    8.00    8.00    8.00
+    Block Limit Warps                     block    6.00    6.00    6.00
+    Theoretical Active Warps per SM        warp   48.00   48.00   48.00
+    Theoretical Occupancy                     %  100.00  100.00  100.00
+    Achieved Occupancy                        %   99.68   99.68   99.68
+    Achieved Active Warps Per SM           warp   47.85   47.85   47.85
+    ------------------------------- ----------- ------- ------- -------
+
+  Note: The shown averages are calculated as the arithmetic mean of the metric values after the evaluation of the    
+  metrics for each individual kernel launch.                                                                         
+  If aggregating across varying launch configurations (like shared memory, cache config settings), the arithmetic    
+  mean can be misleading and looking at the individual results is recommended instead.                               
+  This output mode is backwards compatible to the per-kernel summary output of nvprof                                
+

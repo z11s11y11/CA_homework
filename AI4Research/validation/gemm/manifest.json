@@ -1,0 +1,56 @@
+{
+  "title": "GEMM 4096x4096x4096 FP32 (A6000)",
+  "nvcc": "/usr/local/cuda/bin/nvcc",
+  "arch": "sm_86",
+  "build_dir": "build",
+  "common_flags": ["-O3", "-std=c++17", "-lineinfo"],
+  "repeat": 3,
+  "baseline": "baseline_naive",
+  "variants": [
+    {
+      "name": "baseline_naive",
+      "description": "one thread per output, direct global loads, no reuse",
+      "sources": ["baseline/gemm_baseline.cu"],
+      "exe": "build/gemm_baseline",
+      "args": ["4096", "4096", "4096", "--repeat", "5"],
+      "flops": 137438953472,
+      "bytes": 201326592
+    },
+    {
+      "name": "v2_smem",
+      "description": "+ coalesced loads and 32x32 shared-memory tiling",
+      "sources": ["variants/gemm_v2_smem.cu"],
+      "exe": "build/gemm_v2_smem",
+      "args": ["4096", "4096", "4096", "--repeat", "15"],
+      "flops": 137438953472,
+      "bytes": 201326592
+    },
+    {
+      "name": "v3_reg4x4",
+      "description": "+ 64x64 block, 4x4 register tile, float4 loads",
+      "sources": ["variants/gemm_v3_reg.cu"],
+      "exe": "build/gemm_v3_reg",
+      "args": ["4096", "4096", "4096", "--repeat", "20"],
+      "flops": 137438953472,
+      "bytes": 201326592
+    },
+    {
+      "name": "v4_128x128_8x8",
+      "description": "+ 128x128 block, 8x8 register tile, float4 loads",
+      "sources": ["variants/gemm_v4_vec.cu"],
+      "exe": "build/gemm_v4_vec",
+      "args": ["4096", "4096", "4096", "--repeat", "30"],
+      "flops": 137438953472,
+      "bytes": 201326592
+    },
+    {
+      "name": "v5_cpasync",
+      "description": "+ double-buffered cp.async prefetch",
+      "sources": ["variants/gemm_v5_async.cu"],
+      "exe": "build/gemm_v5_async",
+      "args": ["4096", "4096", "4096", "--repeat", "30"],
+      "flops": 137438953472,
+      "bytes": 201326592
+    }
+  ]
+}

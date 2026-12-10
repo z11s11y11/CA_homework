@@ -1,0 +1,130 @@
+{
+  "title": "CONV2D N8 C64 H64 W64 K64 R3 S3 stride1 pad1 FP32 (A6000)",
+  "nvcc": "/usr/local/cuda/bin/nvcc",
+  "arch": "sm_86",
+  "build_dir": "build",
+  "common_flags": [
+    "-O3",
+    "-std=c++17",
+    "-lineinfo"
+  ],
+  "repeat": 3,
+  "baseline": "baseline_naive",
+  "variants": [
+    {
+      "name": "baseline_naive",
+      "description": "one thread per output, direct gather over C*R*S",
+      "sources": [
+        "baseline/conv_baseline.cu"
+      ],
+      "exe": "build/conv_baseline",
+      "args": [
+        "8",
+        "64",
+        "64",
+        "64",
+        "64",
+        "3",
+        "3",
+        "1",
+        "1",
+        "--repeat",
+        "30"
+      ],
+      "flops": 2415919104,
+      "bytes": 16924672
+    },
+    {
+      "name": "v2_smem",
+      "description": "+ shared input tile and shared weights, C chunk 16",
+      "sources": [
+        "variants/conv_v2_smem.cu"
+      ],
+      "exe": "build/conv_v2_smem",
+      "args": [
+        "8",
+        "64",
+        "64",
+        "64",
+        "64",
+        "3",
+        "3",
+        "1",
+        "1",
+        "--repeat",
+        "50"
+      ],
+      "flops": 2415919104,
+      "bytes": 16924672
+    },
+    {
+      "name": "v3_reg4x4",
+      "description": "+ 4x4 register tile per thread (1 channel/thread), 256 threads",
+      "sources": [
+        "variants/conv_v3_reg.cu"
+      ],
+      "exe": "build/conv_v3_reg",
+      "args": [
+        "8",
+        "64",
+        "64",
+        "64",
+        "64",
+        "3",
+        "3",
+        "1",
+        "1",
+        "--repeat",
+        "100"
+      ],
+      "flops": 2415919104,
+      "bytes": 16924672
+    },
+    {
+      "name": "v4_reg2ch",
+      "description": "2 channels x 4x4 per thread; REGRESSED (120 regs -> 25% occupancy), kept as negative result",
+      "sources": [
+        "variants/conv_v4_reg2.cu"
+      ],
+      "exe": "build/conv_v4_reg2",
+      "args": [
+        "8",
+        "64",
+        "64",
+        "64",
+        "64",
+        "3",
+        "3",
+        "1",
+        "1",
+        "--repeat",
+        "100"
+      ],
+      "flops": 2415919104,
+      "bytes": 16924672
+    },
+    {
+      "name": "v5_vec",
+      "description": "+ float4/float2 vectorized shared loads (final optimized version)",
+      "sources": [
+        "variants/conv_v5_vec.cu"
+      ],
+      "exe": "build/conv_v5_vec",
+      "args": [
+        "8",
+        "64",
+        "64",
+        "64",
+        "64",
+        "3",
+        "3",
+        "1",
+        "1",
+        "--repeat",
+        "100"
+      ],
+      "flops": 2415919104,
+      "bytes": 16924672
+    }
+  ]
+}

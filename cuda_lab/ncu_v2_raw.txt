@@ -1,0 +1,46 @@
+==================================================================
+Version   : v2_shared
+Technique : shared-memory tiling, BM=BN=32 BK=16, 1 thread / 1 C element
+Problem   : M=20480 N=2048 K=8192  (FP32)
+FLOPs     : 2*M*N*K = 6.871948e+11
+Mem       : A=640.0 MiB  B=64.0 MiB  C=160.0 MiB
+Generating CPU reference (double accumulation, OpenMP)...
+CPU reference done in 2542.6 ms (not part of GPU timing)
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 2411624 (/home/zhangshuyi/CA_homework/cuda_lab/v2_shared)
+Warmup 2, then timed runs: 5 (cudaEvent)
+---- RESULT v2_shared ----
+mean_ms        : 290.7828
+min_ms         : 290.4095
+max_ms         : 291.3075
+GFLOPS(mean)   : 2363.26
+GFLOPS(min)    : 2366.30
+max_abs_err    : 8.316040e-04
+max_rel_err    : 1.237976e-01
+rel_fro_err    : 1.618900e-06
+frac_bad(>1e-3): 0.000000e+00  (0 elements)
+correctness    : PASS
+---- END v2_shared ----
+
+==PROF== Disconnected from process 2411624
+"ID","Process ID","Process Name","Host Name","Kernel Name","Context","Stream","Block Size","Grid Size","Device","CC","Section Name","Metric Name","Metric Unit","Metric Value","Rule Name","Rule Type","Rule Description","Estimated Speedup Type","Estimated Speedup"
+"0","2411624","v2_shared","127.0.0.1","gemm_shared(const float *, const float *, float *, int, int, int)","1","7","(32, 32, 1)","(64, 640, 1)","0","8.6","GPU Speed Of Light Throughput","DRAM Frequency","hz","7,593,398,672.76",
+"0","2411624","v2_shared","127.0.0.1","gemm_shared(const float *, const float *, float *, int, int, int)","1","7","(32, 32, 1)","(64, 640, 1)","0","8.6","GPU Speed Of Light Throughput","SM Frequency","hz","1,903,503,129.14",
+"0","2411624","v2_shared","127.0.0.1","gemm_shared(const float *, const float *, float *, int, int, int)","1","7","(32, 32, 1)","(64, 640, 1)","0","8.6","GPU Speed Of Light Throughput","Elapsed Cycles","cycle","556,844,037",
+"0","2411624","v2_shared","127.0.0.1","gemm_shared(const float *, const float *, float *, int, int, int)","1","7","(32, 32, 1)","(64, 640, 1)","0","8.6","GPU Speed Of Light Throughput","Memory Throughput","%","68.86",
+"0","2411624","v2_shared","127.0.0.1","gemm_shared(const float *, const float *, float *, int, int, int)","1","7","(32, 32, 1)","(64, 640, 1)","0","8.6","GPU Speed Of Light Throughput","DRAM Throughput","%","15.99",
+"0","2411624","v2_shared","127.0.0.1","gemm_shared(const float *, const float *, float *, int, int, int)","1","7","(32, 32, 1)","(64, 640, 1)","0","8.6","GPU Speed Of Light Throughput","Duration","ns","292,276,416",
+"0","2411624","v2_shared","127.0.0.1","gemm_shared(const float *, const float *, float *, int, int, int)","1","7","(32, 32, 1)","(64, 640, 1)","0","8.6","GPU Speed Of Light Throughput","L1/TEX Cache Throughput","%","68.92",
+"0","2411624","v2_shared","127.0.0.1","gemm_shared(const float *, const float *, float *, int, int, int)","1","7","(32, 32, 1)","(64, 640, 1)","0","8.6","GPU Speed Of Light Throughput","L2 Cache Throughput","%","10.61",
+"0","2411624","v2_shared","127.0.0.1","gemm_shared(const float *, const float *, float *, int, int, int)","1","7","(32, 32, 1)","(64, 640, 1)","0","8.6","GPU Speed Of Light Throughput","SM Active Cycles","cycle","556,534,992.83",
+"0","2411624","v2_shared","127.0.0.1","gemm_shared(const float *, const float *, float *, int, int, int)","1","7","(32, 32, 1)","(64, 640, 1)","0","8.6","GPU Speed Of Light Throughput","Compute (SM) Throughput","%","68.86",
+"0","2411624","v2_shared","127.0.0.1","gemm_shared(const float *, const float *, float *, int, int, int)","1","7","(32, 32, 1)","(64, 640, 1)","0","8.6","SpeedOfLight","","","","SOLBottleneck","INF","Compute and Memory are well-balanced: To reduce runtime, both computation and memory traffic must be reduced. Check both the Compute Workload Analysis and Memory Workload Analysis sections.","",""
+"0","2411624","v2_shared","127.0.0.1","gemm_shared(const float *, const float *, float *, int, int, int)","1","7","(32, 32, 1)","(64, 640, 1)","0","8.6","Occupancy","Block Limit SM","block","16",
+"0","2411624","v2_shared","127.0.0.1","gemm_shared(const float *, const float *, float *, int, int, int)","1","7","(32, 32, 1)","(64, 640, 1)","0","8.6","Occupancy","Block Limit Registers","block","1",
+"0","2411624","v2_shared","127.0.0.1","gemm_shared(const float *, const float *, float *, int, int, int)","1","7","(32, 32, 1)","(64, 640, 1)","0","8.6","Occupancy","Block Limit Shared Mem","block","1",
+"0","2411624","v2_shared","127.0.0.1","gemm_shared(const float *, const float *, float *, int, int, int)","1","7","(32, 32, 1)","(64, 640, 1)","0","8.6","Occupancy","Block Limit Warps","block","1",
+"0","2411624","v2_shared","127.0.0.1","gemm_shared(const float *, const float *, float *, int, int, int)","1","7","(32, 32, 1)","(64, 640, 1)","0","8.6","Occupancy","Theoretical Active Warps per SM","warp","32",
+"0","2411624","v2_shared","127.0.0.1","gemm_shared(const float *, const float *, float *, int, int, int)","1","7","(32, 32, 1)","(64, 640, 1)","0","8.6","Occupancy","Theoretical Occupancy","%","66.67",
+"0","2411624","v2_shared","127.0.0.1","gemm_shared(const float *, const float *, float *, int, int, int)","1","7","(32, 32, 1)","(64, 640, 1)","0","8.6","Occupancy","Achieved Occupancy","%","66.66",
+"0","2411624","v2_shared","127.0.0.1","gemm_shared(const float *, const float *, float *, int, int, int)","1","7","(32, 32, 1)","(64, 640, 1)","0","8.6","Occupancy","Achieved Active Warps Per SM","warp","32.00",
+"0","2411624","v2_shared","127.0.0.1","gemm_shared(const float *, const float *, float *, int, int, int)","1","7","(32, 32, 1)","(64, 640, 1)","0","8.6","Occupancy","","","","TheoreticalOccupancy","OPT","The 8.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the hardware maximum of 12. This kernel's theoretical occupancy (66.7%) is limited by the number of required registers, and the number of warps within each block.","local","33.33"

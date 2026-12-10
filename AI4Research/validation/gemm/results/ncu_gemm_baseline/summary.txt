@@ -1,0 +1,6 @@
+duration=73.59
+compute_sm_pct=98.59
+memory_pct=98.59
+dram_pct=32.85
+achieved_occupancy_pct=99.68
+theoretical_occupancy_pct=100.00

@@ -1,0 +1,1 @@
+ref_time_s=0.0931 ref_gflops=25.95 checksum=-0.000013 out=build/Y_ref.bin elements=2097152

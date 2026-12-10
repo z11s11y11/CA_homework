@@ -1,0 +1,18 @@
+{
+  "label": "conv2d_v2_smem",
+  "ref": "build/Y_ref.bin",
+  "test": "build/Y_v2_smem.bin",
+  "dtype": "float32",
+  "shape": "8,64,64,64",
+  "numel": 2097152,
+  "atol": 0.01,
+  "rtol": 0.001,
+  "max_abs_error": 1.33514404296875e-05,
+  "max_rel_error": 0.053599515988530536,
+  "rmse": 1.262126274154781e-06,
+  "mean_abs_error": 8.978317128510716e-07,
+  "violations": 0,
+  "max_tolerance_ratio": 0.0006698054451807341,
+  "pass": true,
+  "worst_examples": []
+}

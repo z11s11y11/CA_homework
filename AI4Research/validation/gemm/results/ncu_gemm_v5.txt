@@ -1,0 +1,26 @@
+[profile] /usr/local/cuda/bin/ncu --target-processes all --kernel-name-base demangled --launch-skip 1 --launch-count 1 --section SpeedOfLight --section Occupancy --section LaunchStats --print-summary per-kernel -k regex:gemm_v5_async build/gemm_v5_async 4096 4096 4096 --repeat 2
+[profile] raw log: results/ncu_gemm_v5/ncu_raw.txt
+--------------------------------------------------------------------
+    Section: GPU Speed Of Light Throughput
+    Memory Throughput                 %         67.85         67.85         67.85
+    DRAM Throughput                   %         16.34         16.34         16.34
+    Duration                         ms          8.55          8.55          8.55
+    L1/TEX Cache Throughput           %         72.12         72.12         72.12
+    L2 Cache Throughput               %         52.05         52.05         52.05
+    Compute (SM) Throughput           %         59.21         59.21         59.21
+    Section: Launch Statistics
+    Block Size                                           256.00     256.00     256.00
+    Grid Size                                          1,024.00   1,024.00   1,024.00
+    Registers Per Thread             register/thread     128.00     128.00     128.00
+    Threads                                   thread 262,144.00 262,144.00 262,144.00
+    Waves Per SM                                           6.10       6.10       6.10
+    Section: Occupancy
+    Block Limit SM                        block   16.00   16.00   16.00
+    Block Limit Registers                 block    2.00    2.00    2.00
+    Block Limit Shared Mem                block    2.00    2.00    2.00
+    Block Limit Warps                     block    6.00    6.00    6.00
+    Theoretical Occupancy                     %   33.33   33.33   33.33
+    Achieved Occupancy                        %   32.28   32.28   32.28
+    Achieved Active Warps Per SM           warp   15.49   15.49   15.49
+--------------------------------------------------------------------
+summary: duration=8.55, compute_sm_pct=59.21, memory_pct=67.85, dram_pct=16.34, achieved_occupancy_pct=32.28, theoretical_occupancy_pct=33.33

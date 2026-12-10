@@ -1,0 +1,6 @@
+Global frequency set at 1000000000000 ticks per second
+warn: No dot file generated. Please install pydot to generate the dot file and pdf.
+src/mem/dram_interface.cc:690: warn: DRAM device capacity (8192 Mbytes) does not match the address range assigned (512 Mbytes)
+src/base/statistics.hh:279: warn: One of the stats is a legacy stat. Legacy stat is a stat that does not belong to any statistics::Group. Legacy stat is deprecated.
+src/mem/cache/tags/indexing_policies/base.hh:120: fatal: fatal condition !isPowerOf2(numSets) occurred: # of sets must be non-zero and a power of 2
+Memory Usage: 792364 KBytes

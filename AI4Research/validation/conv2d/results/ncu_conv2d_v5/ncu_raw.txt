@@ -1,0 +1,61 @@
+==PROF== Connected to process 2435125 (/home/zhangshuyi/CA_homework/AI4Research/validation/conv2d/build/conv_v5_vec)
+==PROF== Profiling "conv_v5_vec(const float *, const float *, float *, int, int, int, int, int, int, int, int, int, int, int)": 0%....50%....100% - 7 passes
+time_ms=0.188416 gflops=12822.26 checksum=-0.000013 N=8 C=64 H=64 W=64 K=64 R=3 S=3 stride=1 pad=1 Hout=64 Wout=64
+==PROF== Disconnected from process 2435125
+[2435125] conv_v5_vec@127.0.0.1
+  conv_v5_vec(const float *, const float *, float *, int, int, int, int, int, int, int, int, int, int, int) (4, 4, 32)x(16, 16, 1), Device 0, CC 8.6, Invocations 1
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ----------- ---------- ---------- ----------
+    Metric Name             Metric Unit    Minimum    Maximum    Average
+    ----------------------- ----------- ---------- ---------- ----------
+    DRAM Frequency                  Ghz       7.59       7.59       7.59
+    SM Frequency                    Ghz       1.40       1.40       1.40
+    Elapsed Cycles                cycle 299,068.00 299,068.00 299,068.00
+    Memory Throughput                 %      69.50      69.50      69.50
+    DRAM Throughput                   %      10.47      10.47      10.47
+    Duration                         us     213.86     213.86     213.86
+    L1/TEX Cache Throughput           %      78.46      78.46      78.46
+    L2 Cache Throughput               %      25.08      25.08      25.08
+    SM Active Cycles              cycle 263,534.39 263,534.39 263,534.39
+    Compute (SM) Throughput           %      58.73      58.73      58.73
+    ----------------------- ----------- ---------- ---------- ----------
+
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------- ---------- ----------
+    Metric Name                          Metric Unit    Minimum    Maximum    Average
+    -------------------------------- --------------- ---------- ---------- ----------
+    Block Size                                           256.00     256.00     256.00
+    Grid Size                                            512.00     512.00     512.00
+    Registers Per Thread             register/thread      70.00      70.00      70.00
+    Shared Memory Configuration Size           Kbyte     102.40     102.40     102.40
+    Driver Shared Memory Per Block       Kbyte/block       1.02       1.02       1.02
+    Dynamic Shared Memory Per Block       byte/block       0.00       0.00       0.00
+    Static Shared Memory Per Block       Kbyte/block      32.26      32.26      32.26
+    # SMs                                         SM      84.00      84.00      84.00
+    Stack Size                                         1,024.00   1,024.00   1,024.00
+    Threads                                   thread 131,072.00 131,072.00 131,072.00
+    # TPCs                                                42.00      42.00      42.00
+    Uses Green Context                                     0.00       0.00       0.00
+    Waves Per SM                                           2.03       2.03       2.03
+    -------------------------------- --------------- ---------- ---------- ----------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------- ------- -------
+    Metric Name                     Metric Unit Minimum Maximum Average
+    ------------------------------- ----------- ------- ------- -------
+    Block Limit SM                        block   16.00   16.00   16.00
+    Block Limit Registers                 block    3.00    3.00    3.00
+    Block Limit Shared Mem                block    3.00    3.00    3.00
+    Block Limit Warps                     block    6.00    6.00    6.00
+    Theoretical Active Warps per SM        warp   24.00   24.00   24.00
+    Theoretical Occupancy                     %   50.00   50.00   50.00
+    Achieved Occupancy                        %   43.59   43.59   43.59
+    Achieved Active Warps Per SM           warp   20.92   20.92   20.92
+    ------------------------------- ----------- ------- ------- -------
+
+  Note: The shown averages are calculated as the arithmetic mean of the metric values after the evaluation of the    
+  metrics for each individual kernel launch.                                                                         
+  If aggregating across varying launch configurations (like shared memory, cache config settings), the arithmetic    
+  mean can be misleading and looking at the individual results is recommended instead.                               
+  This output mode is backwards compatible to the per-kernel summary output of nvprof                                
+

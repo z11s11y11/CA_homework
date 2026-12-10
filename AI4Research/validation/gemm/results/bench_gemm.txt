@@ -1,0 +1,17 @@
+[build] /usr/local/cuda/bin/nvcc -arch=sm_86 -O3 -std=c++17 -lineinfo -o /home/zhangshuyi/CA_homework/AI4Research/validation/gemm/build/gemm_baseline /home/zhangshuyi/CA_homework/AI4Research/validation/gemm/baseline/gemm_baseline.cu
+[build] /usr/local/cuda/bin/nvcc -arch=sm_86 -O3 -std=c++17 -lineinfo -o /home/zhangshuyi/CA_homework/AI4Research/validation/gemm/build/gemm_v2_smem /home/zhangshuyi/CA_homework/AI4Research/validation/gemm/variants/gemm_v2_smem.cu
+[build] /usr/local/cuda/bin/nvcc -arch=sm_86 -O3 -std=c++17 -lineinfo -o /home/zhangshuyi/CA_homework/AI4Research/validation/gemm/build/gemm_v3_reg /home/zhangshuyi/CA_homework/AI4Research/validation/gemm/variants/gemm_v3_reg.cu
+[build] /usr/local/cuda/bin/nvcc -arch=sm_86 -O3 -std=c++17 -lineinfo -o /home/zhangshuyi/CA_homework/AI4Research/validation/gemm/build/gemm_v4_vec /home/zhangshuyi/CA_homework/AI4Research/validation/gemm/variants/gemm_v4_vec.cu
+[build] /usr/local/cuda/bin/nvcc -arch=sm_86 -O3 -std=c++17 -lineinfo -o /home/zhangshuyi/CA_homework/AI4Research/validation/gemm/build/gemm_v5_async /home/zhangshuyi/CA_homework/AI4Research/validation/gemm/variants/gemm_v5_async.cu
+
+### GEMM 4096x4096x4096 FP32 (A6000)
+| variant | time_ms | GFLOPS | GB/s | speedup | CV% |
+|---|---|---|---|---|---|
+| baseline_naive | 63.4235 | 2167.0 | 3.2 | 1.00x | 0.4 |
+| v2_smem | 46.8272 | 2935.0 | 4.3 | 1.35x | 0.2 |
+| v3_reg4x4 | 9.6272 | 14276.1 | 20.9 | 6.59x | 0.0 |
+| v4_128x128_8x8 | 9.4265 | 14580.1 | 21.4 | 6.73x | 0.3 |
+| v5_cpasync | 7.8945 | 17409.5 | 25.5 | 8.03x | 0.1 |
+
+JSON written to results/bench_gemm.json
+Markdown written to results/bench_gemm.md

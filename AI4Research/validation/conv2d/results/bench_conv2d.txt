@@ -1,0 +1,17 @@
+[build] /usr/local/cuda/bin/nvcc -arch=sm_86 -O3 -std=c++17 -lineinfo -o /home/zhangshuyi/CA_homework/AI4Research/validation/conv2d/build/conv_baseline /home/zhangshuyi/CA_homework/AI4Research/validation/conv2d/baseline/conv_baseline.cu
+[build] /usr/local/cuda/bin/nvcc -arch=sm_86 -O3 -std=c++17 -lineinfo -o /home/zhangshuyi/CA_homework/AI4Research/validation/conv2d/build/conv_v2_smem /home/zhangshuyi/CA_homework/AI4Research/validation/conv2d/variants/conv_v2_smem.cu
+[build] /usr/local/cuda/bin/nvcc -arch=sm_86 -O3 -std=c++17 -lineinfo -o /home/zhangshuyi/CA_homework/AI4Research/validation/conv2d/build/conv_v3_reg /home/zhangshuyi/CA_homework/AI4Research/validation/conv2d/variants/conv_v3_reg.cu
+[build] /usr/local/cuda/bin/nvcc -arch=sm_86 -O3 -std=c++17 -lineinfo -o /home/zhangshuyi/CA_homework/AI4Research/validation/conv2d/build/conv_v4_reg2 /home/zhangshuyi/CA_homework/AI4Research/validation/conv2d/variants/conv_v4_reg2.cu
+[build] /usr/local/cuda/bin/nvcc -arch=sm_86 -O3 -std=c++17 -lineinfo -o /home/zhangshuyi/CA_homework/AI4Research/validation/conv2d/build/conv_v5_vec /home/zhangshuyi/CA_homework/AI4Research/validation/conv2d/variants/conv_v5_vec.cu
+
+### CONV2D N8 C64 H64 W64 K64 R3 S3 stride1 pad1 FP32 (A6000)
+| variant | time_ms | GFLOPS | GB/s | speedup | CV% |
+|---|---|---|---|---|---|
+| baseline_naive | 1.5507 | 1558.0 | 10.9 | 1.00x | 0.8 |
+| v2_smem | 0.9449 | 2556.7 | 17.9 | 1.64x | 0.7 |
+| v3_reg4x4 | 0.1761 | 13721.6 | 96.1 | 8.81x | 0.0 |
+| v4_reg2ch | 0.1970 | 12261.2 | 85.9 | 7.87x | 0.1 |
+| v5_vec | 0.1704 | 14181.0 | 99.3 | 9.10x | 0.1 |
+
+JSON written to results/bench_conv2d.json
+Markdown written to results/bench_conv2d.md

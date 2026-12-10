@@ -1,0 +1,1009 @@
+{
+  "manifest": "manifest.json",
+  "generated_at": "2026-12-10 15:29:27",
+  "repeat_per_variant": 3,
+  "baseline": "baseline_naive",
+  "variants": [
+    {
+      "name": "baseline_naive",
+      "description": "one thread per output, direct gather over C*R*S",
+      "exe": "build/conv_baseline",
+      "args": [
+        "8",
+        "64",
+        "64",
+        "64",
+        "64",
+        "3",
+        "3",
+        "1",
+        "1",
+        "--repeat",
+        "30"
+      ],
+      "runs": 3,
+      "raw_runs": [
+        {
+          "time_ms": 1.57283,
+          "gflops": 1536.03,
+          "checksum": -1.3e-05,
+          "N": 8.0,
+          "C": 64.0,
+          "H": 64.0,
+          "W": 64.0,
+          "K": 64.0,
+          "R": 3.0,
+          "S": 3.0,
+          "stride": 1.0,
+          "pad": 1.0,
+          "Hout": 64.0,
+          "Wout": 64.0,
+          "_wall_s": 0.6726009845733643
+        },
+        {
+          "time_ms": 1.545455,
+          "gflops": 1563.24,
+          "checksum": -1.3e-05,
+          "N": 8.0,
+          "C": 64.0,
+          "H": 64.0,
+          "W": 64.0,
+          "K": 64.0,
+          "R": 3.0,
+          "S": 3.0,
+          "stride": 1.0,
+          "pad": 1.0,
+          "Hout": 64.0,
+          "Wout": 64.0,
+          "_wall_s": 0.5593993663787842
+        },
+        {
+          "time_ms": 1.550677,
+          "gflops": 1557.98,
+          "checksum": -1.3e-05,
+          "N": 8.0,
+          "C": 64.0,
+          "H": 64.0,
+          "W": 64.0,
+          "K": 64.0,
+          "R": 3.0,
+          "S": 3.0,
+          "stride": 1.0,
+          "pad": 1.0,
+          "Hout": 64.0,
+          "Wout": 64.0,
+          "_wall_s": 0.5563511848449707
+        }
+      ],
+      "stats": {
+        "C": {
+          "n": 3,
+          "min": 64.0,
+          "max": 64.0,
+          "mean": 64.0,
+          "median": 64.0,
+          "stdev": 0.0
+        },
+        "H": {
+          "n": 3,
+          "min": 64.0,
+          "max": 64.0,
+          "mean": 64.0,
+          "median": 64.0,
+          "stdev": 0.0
+        },
+        "Hout": {
+          "n": 3,
+          "min": 64.0,
+          "max": 64.0,
+          "mean": 64.0,
+          "median": 64.0,
+          "stdev": 0.0
+        },
+        "K": {
+          "n": 3,
+          "min": 64.0,
+          "max": 64.0,
+          "mean": 64.0,
+          "median": 64.0,
+          "stdev": 0.0
+        },
+        "N": {
+          "n": 3,
+          "min": 8.0,
+          "max": 8.0,
+          "mean": 8.0,
+          "median": 8.0,
+          "stdev": 0.0
+        },
+        "R": {
+          "n": 3,
+          "min": 3.0,
+          "max": 3.0,
+          "mean": 3.0,
+          "median": 3.0,
+          "stdev": 0.0
+        },
+        "S": {
+          "n": 3,
+          "min": 3.0,
+          "max": 3.0,
+          "mean": 3.0,
+          "median": 3.0,
+          "stdev": 0.0
+        },
+        "W": {
+          "n": 3,
+          "min": 64.0,
+          "max": 64.0,
+          "mean": 64.0,
+          "median": 64.0,
+          "stdev": 0.0
+        },
+        "Wout": {
+          "n": 3,
+          "min": 64.0,
+          "max": 64.0,
+          "mean": 64.0,
+          "median": 64.0,
+          "stdev": 0.0
+        },
+        "checksum": {
+          "n": 3,
+          "min": -1.3e-05,
+          "max": -1.3e-05,
+          "mean": -1.3e-05,
+          "median": -1.3e-05,
+          "stdev": 0.0
+        },
+        "gflops": {
+          "n": 3,
+          "min": 1536.03,
+          "max": 1563.24,
+          "mean": 1552.4166666666667,
+          "median": 1557.98,
+          "stdev": 11.784425691941433
+        },
+        "pad": {
+          "n": 3,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "stdev": 0.0
+        },
+        "stride": {
+          "n": 3,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "stdev": 0.0
+        },
+        "time_ms": {
+          "n": 3,
+          "min": 1.545455,
+          "max": 1.57283,
+          "mean": 1.556320666666667,
+          "median": 1.550677,
+          "stdev": 0.011866925643241438
+        }
+      },
+      "time_ms": 1.550677,
+      "time_ms_min": 1.545455,
+      "time_ms_max": 1.57283,
+      "time_cv_pct": 0.7652738541450886,
+      "flops": 2415919104,
+      "bytes": 16924672,
+      "gflops": 1557.9770023028652,
+      "tflops": 1.5579770023028652,
+      "gflops_self_reported_median": 1557.98,
+      "gbps": 10.914376107983804,
+      "checksum_median": -1.3e-05,
+      "stdout_sample": "time_ms=1.572830 gflops=1536.03 checksum=-0.000013 N=8 C=64 H=64 W=64 K=64 R=3 S=3 stride=1 pad=1 Hout=64 Wout=64",
+      "speedup_vs_baseline": 1.0,
+      "baseline_name": "baseline_naive"
+    },
+    {
+      "name": "v2_smem",
+      "description": "+ shared input tile and shared weights, C chunk 16",
+      "exe": "build/conv_v2_smem",
+      "args": [
+        "8",
+        "64",
+        "64",
+        "64",
+        "64",
+        "3",
+        "3",
+        "1",
+        "1",
+        "--repeat",
+        "50"
+      ],
+      "runs": 3,
+      "raw_runs": [
+        {
+          "time_ms": 0.936776,
+          "gflops": 2578.97,
+          "checksum": -1.3e-05,
+          "N": 8.0,
+          "C": 64.0,
+          "H": 64.0,
+          "W": 64.0,
+          "K": 64.0,
+          "R": 3.0,
+          "S": 3.0,
+          "stride": 1.0,
+          "pad": 1.0,
+          "Hout": 64.0,
+          "Wout": 64.0,
+          "_wall_s": 0.6545073986053467
+        },
+        {
+          "time_ms": 0.944947,
+          "gflops": 2556.67,
+          "checksum": -1.3e-05,
+          "N": 8.0,
+          "C": 64.0,
+          "H": 64.0,
+          "W": 64.0,
+          "K": 64.0,
+          "R": 3.0,
+          "S": 3.0,
+          "stride": 1.0,
+          "pad": 1.0,
+          "Hout": 64.0,
+          "Wout": 64.0,
+          "_wall_s": 0.5539717674255371
+        },
+        {
+          "time_ms": 0.951828,
+          "gflops": 2538.19,
+          "checksum": -1.3e-05,
+          "N": 8.0,
+          "C": 64.0,
+          "H": 64.0,
+          "W": 64.0,
+          "K": 64.0,
+          "R": 3.0,
+          "S": 3.0,
+          "stride": 1.0,
+          "pad": 1.0,
+          "Hout": 64.0,
+          "Wout": 64.0,
+          "_wall_s": 0.5427451133728027
+        }
+      ],
+      "stats": {
+        "C": {
+          "n": 3,
+          "min": 64.0,
+          "max": 64.0,
+          "mean": 64.0,
+          "median": 64.0,
+          "stdev": 0.0
+        },
+        "H": {
+          "n": 3,
+          "min": 64.0,
+          "max": 64.0,
+          "mean": 64.0,
+          "median": 64.0,
+          "stdev": 0.0
+        },
+        "Hout": {
+          "n": 3,
+          "min": 64.0,
+          "max": 64.0,
+          "mean": 64.0,
+          "median": 64.0,
+          "stdev": 0.0
+        },
+        "K": {
+          "n": 3,
+          "min": 64.0,
+          "max": 64.0,
+          "mean": 64.0,
+          "median": 64.0,
+          "stdev": 0.0
+        },
+        "N": {
+          "n": 3,
+          "min": 8.0,
+          "max": 8.0,
+          "mean": 8.0,
+          "median": 8.0,
+          "stdev": 0.0
+        },
+        "R": {
+          "n": 3,
+          "min": 3.0,
+          "max": 3.0,
+          "mean": 3.0,
+          "median": 3.0,
+          "stdev": 0.0
+        },
+        "S": {
+          "n": 3,
+          "min": 3.0,
+          "max": 3.0,
+          "mean": 3.0,
+          "median": 3.0,
+          "stdev": 0.0
+        },
+        "W": {
+          "n": 3,
+          "min": 64.0,
+          "max": 64.0,
+          "mean": 64.0,
+          "median": 64.0,
+          "stdev": 0.0
+        },
+        "Wout": {
+          "n": 3,
+          "min": 64.0,
+          "max": 64.0,
+          "mean": 64.0,
+          "median": 64.0,
+          "stdev": 0.0
+        },
+        "checksum": {
+          "n": 3,
+          "min": -1.3e-05,
+          "max": -1.3e-05,
+          "mean": -1.3e-05,
+          "median": -1.3e-05,
+          "stdev": 0.0
+        },
+        "gflops": {
+          "n": 3,
+          "min": 2538.19,
+          "max": 2578.97,
+          "mean": 2557.943333333333,
+          "median": 2556.67,
+          "stdev": 16.67269490980843
+        },
+        "pad": {
+          "n": 3,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "stdev": 0.0
+        },
+        "stride": {
+          "n": 3,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "stdev": 0.0
+        },
+        "time_ms": {
+          "n": 3,
+          "min": 0.936776,
+          "max": 0.951828,
+          "mean": 0.9445169999999999,
+          "median": 0.944947,
+          "stdev": 0.0061524711024649615
+        }
+      },
+      "time_ms": 0.944947,
+      "time_ms_min": 0.936776,
+      "time_ms_max": 0.951828,
+      "time_cv_pct": 0.6510916593697806,
+      "flops": 2415919104,
+      "bytes": 16924672,
+      "gflops": 2556.6715424251306,
+      "tflops": 2.5566715424251307,
+      "gflops_self_reported_median": 2556.67,
+      "gbps": 17.910710336135253,
+      "checksum_median": -1.3e-05,
+      "stdout_sample": "time_ms=0.936776 gflops=2578.97 checksum=-0.000013 N=8 C=64 H=64 W=64 K=64 R=3 S=3 stride=1 pad=1 Hout=64 Wout=64",
+      "speedup_vs_baseline": 1.6410200783747662,
+      "baseline_name": "baseline_naive"
+    },
+    {
+      "name": "v3_reg4x4",
+      "description": "+ 4x4 register tile per thread (1 channel/thread), 256 threads",
+      "exe": "build/conv_v3_reg",
+      "args": [
+        "8",
+        "64",
+        "64",
+        "64",
+        "64",
+        "3",
+        "3",
+        "1",
+        "1",
+        "--repeat",
+        "100"
+      ],
+      "runs": 3,
+      "raw_runs": [
+        {
+          "time_ms": 0.175923,
+          "gflops": 13732.81,
+          "checksum": -1.3e-05,
+          "N": 8.0,
+          "C": 64.0,
+          "H": 64.0,
+          "W": 64.0,
+          "K": 64.0,
+          "R": 3.0,
+          "S": 3.0,
+          "stride": 1.0,
+          "pad": 1.0,
+          "Hout": 64.0,
+          "Wout": 64.0,
+          "_wall_s": 0.5559132099151611
+        },
+        {
+          "time_ms": 0.176067,
+          "gflops": 13721.62,
+          "checksum": -1.3e-05,
+          "N": 8.0,
+          "C": 64.0,
+          "H": 64.0,
+          "W": 64.0,
+          "K": 64.0,
+          "R": 3.0,
+          "S": 3.0,
+          "stride": 1.0,
+          "pad": 1.0,
+          "Hout": 64.0,
+          "Wout": 64.0,
+          "_wall_s": 0.49429869651794434
+        },
+        {
+          "time_ms": 0.176077,
+          "gflops": 13720.83,
+          "checksum": -1.3e-05,
+          "N": 8.0,
+          "C": 64.0,
+          "H": 64.0,
+          "W": 64.0,
+          "K": 64.0,
+          "R": 3.0,
+          "S": 3.0,
+          "stride": 1.0,
+          "pad": 1.0,
+          "Hout": 64.0,
+          "Wout": 64.0,
+          "_wall_s": 0.500917911529541
+        }
+      ],
+      "stats": {
+        "C": {
+          "n": 3,
+          "min": 64.0,
+          "max": 64.0,
+          "mean": 64.0,
+          "median": 64.0,
+          "stdev": 0.0
+        },
+        "H": {
+          "n": 3,
+          "min": 64.0,
+          "max": 64.0,
+          "mean": 64.0,
+          "median": 64.0,
+          "stdev": 0.0
+        },
+        "Hout": {
+          "n": 3,
+          "min": 64.0,
+          "max": 64.0,
+          "mean": 64.0,
+          "median": 64.0,
+          "stdev": 0.0
+        },
+        "K": {
+          "n": 3,
+          "min": 64.0,
+          "max": 64.0,
+          "mean": 64.0,
+          "median": 64.0,
+          "stdev": 0.0
+        },
+        "N": {
+          "n": 3,
+          "min": 8.0,
+          "max": 8.0,
+          "mean": 8.0,
+          "median": 8.0,
+          "stdev": 0.0
+        },
+        "R": {
+          "n": 3,
+          "min": 3.0,
+          "max": 3.0,
+          "mean": 3.0,
+          "median": 3.0,
+          "stdev": 0.0
+        },
+        "S": {
+          "n": 3,
+          "min": 3.0,
+          "max": 3.0,
+          "mean": 3.0,
+          "median": 3.0,
+          "stdev": 0.0
+        },
+        "W": {
+          "n": 3,
+          "min": 64.0,
+          "max": 64.0,
+          "mean": 64.0,
+          "median": 64.0,
+          "stdev": 0.0
+        },
+        "Wout": {
+          "n": 3,
+          "min": 64.0,
+          "max": 64.0,
+          "mean": 64.0,
+          "median": 64.0,
+          "stdev": 0.0
+        },
+        "checksum": {
+          "n": 3,
+          "min": -1.3e-05,
+          "max": -1.3e-05,
+          "mean": -1.3e-05,
+          "median": -1.3e-05,
+          "stdev": 0.0
+        },
+        "gflops": {
+          "n": 3,
+          "min": 13720.83,
+          "max": 13732.81,
+          "mean": 13725.086666666668,
+          "median": 13721.62,
+          "stdev": 5.470736290075705
+        },
+        "pad": {
+          "n": 3,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "stdev": 0.0
+        },
+        "stride": {
+          "n": 3,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "stdev": 0.0
+        },
+        "time_ms": {
+          "n": 3,
+          "min": 0.175923,
+          "max": 0.176077,
+          "mean": 0.17602233333333336,
+          "median": 0.176067,
+          "stdev": 7.035781564419786e-05
+        }
+      },
+      "time_ms": 0.176067,
+      "time_ms_min": 0.175923,
+      "time_ms_max": 0.176077,
+      "time_cv_pct": 0.03996081925869008,
+      "flops": 2415919104,
+      "bytes": 16924672,
+      "gflops": 13721.589531257987,
+      "tflops": 13.721589531257987,
+      "gflops_self_reported_median": 13721.62,
+      "gbps": 96.12631555033028,
+      "checksum_median": -1.3e-05,
+      "stdout_sample": "time_ms=0.175923 gflops=13732.81 checksum=-0.000013 N=8 C=64 H=64 W=64 K=64 R=3 S=3 stride=1 pad=1 Hout=64 Wout=64",
+      "speedup_vs_baseline": 8.807311989185935,
+      "baseline_name": "baseline_naive"
+    },
+    {
+      "name": "v4_reg2ch",
+      "description": "2 channels x 4x4 per thread; REGRESSED (120 regs -> 25% occupancy), kept as negative result",
+      "exe": "build/conv_v4_reg2",
+      "args": [
+        "8",
+        "64",
+        "64",
+        "64",
+        "64",
+        "3",
+        "3",
+        "1",
+        "1",
+        "--repeat",
+        "100"
+      ],
+      "runs": 3,
+      "raw_runs": [
+        {
+          "time_ms": 0.197478,
+          "gflops": 12233.84,
+          "checksum": -1.3e-05,
+          "N": 8.0,
+          "C": 64.0,
+          "H": 64.0,
+          "W": 64.0,
+          "K": 64.0,
+          "R": 3.0,
+          "S": 3.0,
+          "stride": 1.0,
+          "pad": 1.0,
+          "Hout": 64.0,
+          "Wout": 64.0,
+          "_wall_s": 0.6284921169281006
+        },
+        {
+          "time_ms": 0.196905,
+          "gflops": 12269.47,
+          "checksum": -1.3e-05,
+          "N": 8.0,
+          "C": 64.0,
+          "H": 64.0,
+          "W": 64.0,
+          "K": 64.0,
+          "R": 3.0,
+          "S": 3.0,
+          "stride": 1.0,
+          "pad": 1.0,
+          "Hout": 64.0,
+          "Wout": 64.0,
+          "_wall_s": 0.5093109607696533
+        },
+        {
+          "time_ms": 0.197038,
+          "gflops": 12261.18,
+          "checksum": -1.3e-05,
+          "N": 8.0,
+          "C": 64.0,
+          "H": 64.0,
+          "W": 64.0,
+          "K": 64.0,
+          "R": 3.0,
+          "S": 3.0,
+          "stride": 1.0,
+          "pad": 1.0,
+          "Hout": 64.0,
+          "Wout": 64.0,
+          "_wall_s": 0.5101745128631592
+        }
+      ],
+      "stats": {
+        "C": {
+          "n": 3,
+          "min": 64.0,
+          "max": 64.0,
+          "mean": 64.0,
+          "median": 64.0,
+          "stdev": 0.0
+        },
+        "H": {
+          "n": 3,
+          "min": 64.0,
+          "max": 64.0,
+          "mean": 64.0,
+          "median": 64.0,
+          "stdev": 0.0
+        },
+        "Hout": {
+          "n": 3,
+          "min": 64.0,
+          "max": 64.0,
+          "mean": 64.0,
+          "median": 64.0,
+          "stdev": 0.0
+        },
+        "K": {
+          "n": 3,
+          "min": 64.0,
+          "max": 64.0,
+          "mean": 64.0,
+          "median": 64.0,
+          "stdev": 0.0
+        },
+        "N": {
+          "n": 3,
+          "min": 8.0,
+          "max": 8.0,
+          "mean": 8.0,
+          "median": 8.0,
+          "stdev": 0.0
+        },
+        "R": {
+          "n": 3,
+          "min": 3.0,
+          "max": 3.0,
+          "mean": 3.0,
+          "median": 3.0,
+          "stdev": 0.0
+        },
+        "S": {
+          "n": 3,
+          "min": 3.0,
+          "max": 3.0,
+          "mean": 3.0,
+          "median": 3.0,
+          "stdev": 0.0
+        },
+        "W": {
+          "n": 3,
+          "min": 64.0,
+          "max": 64.0,
+          "mean": 64.0,
+          "median": 64.0,
+          "stdev": 0.0
+        },
+        "Wout": {
+          "n": 3,
+          "min": 64.0,
+          "max": 64.0,
+          "mean": 64.0,
+          "median": 64.0,
+          "stdev": 0.0
+        },
+        "checksum": {
+          "n": 3,
+          "min": -1.3e-05,
+          "max": -1.3e-05,
+          "mean": -1.3e-05,
+          "median": -1.3e-05,
+          "stdev": 0.0
+        },
+        "gflops": {
+          "n": 3,
+          "min": 12233.84,
+          "max": 12269.47,
+          "mean": 12254.83,
+          "median": 12261.18,
+          "stdev": 15.223142470155743
+        },
+        "pad": {
+          "n": 3,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "stdev": 0.0
+        },
+        "stride": {
+          "n": 3,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "stdev": 0.0
+        },
+        "time_ms": {
+          "n": 3,
+          "min": 0.196905,
+          "max": 0.197478,
+          "mean": 0.19714033333333333,
+          "median": 0.197038,
+          "stdev": 0.0002448623195911403
+        }
+      },
+      "time_ms": 0.197038,
+      "time_ms_min": 0.196905,
+      "time_ms_max": 0.197478,
+      "time_cv_pct": 0.12427162252516791,
+      "flops": 2415919104,
+      "bytes": 16924672,
+      "gflops": 12261.183649854343,
+      "tflops": 12.261183649854344,
+      "gflops_self_reported_median": 12261.18,
+      "gbps": 85.89547193942285,
+      "checksum_median": -1.3e-05,
+      "stdout_sample": "time_ms=0.197478 gflops=12233.84 checksum=-0.000013 N=8 C=64 H=64 W=64 K=64 R=3 S=3 stride=1 pad=1 Hout=64 Wout=64",
+      "speedup_vs_baseline": 7.869938793532213,
+      "baseline_name": "baseline_naive"
+    },
+    {
+      "name": "v5_vec",
+      "description": "+ float4/float2 vectorized shared loads (final optimized version)",
+      "exe": "build/conv_v5_vec",
+      "args": [
+        "8",
+        "64",
+        "64",
+        "64",
+        "64",
+        "3",
+        "3",
+        "1",
+        "1",
+        "--repeat",
+        "100"
+      ],
+      "runs": 3,
+      "raw_runs": [
+        {
+          "time_ms": 0.170035,
+          "gflops": 14208.35,
+          "checksum": -1.3e-05,
+          "N": 8.0,
+          "C": 64.0,
+          "H": 64.0,
+          "W": 64.0,
+          "K": 64.0,
+          "R": 3.0,
+          "S": 3.0,
+          "stride": 1.0,
+          "pad": 1.0,
+          "Hout": 64.0,
+          "Wout": 64.0,
+          "_wall_s": 0.575528621673584
+        },
+        {
+          "time_ms": 0.170363,
+          "gflops": 14181.02,
+          "checksum": -1.3e-05,
+          "N": 8.0,
+          "C": 64.0,
+          "H": 64.0,
+          "W": 64.0,
+          "K": 64.0,
+          "R": 3.0,
+          "S": 3.0,
+          "stride": 1.0,
+          "pad": 1.0,
+          "Hout": 64.0,
+          "Wout": 64.0,
+          "_wall_s": 0.4877936840057373
+        },
+        {
+          "time_ms": 0.170394,
+          "gflops": 14178.46,
+          "checksum": -1.3e-05,
+          "N": 8.0,
+          "C": 64.0,
+          "H": 64.0,
+          "W": 64.0,
+          "K": 64.0,
+          "R": 3.0,
+          "S": 3.0,
+          "stride": 1.0,
+          "pad": 1.0,
+          "Hout": 64.0,
+          "Wout": 64.0,
+          "_wall_s": 0.5121908187866211
+        }
+      ],
+      "stats": {
+        "C": {
+          "n": 3,
+          "min": 64.0,
+          "max": 64.0,
+          "mean": 64.0,
+          "median": 64.0,
+          "stdev": 0.0
+        },
+        "H": {
+          "n": 3,
+          "min": 64.0,
+          "max": 64.0,
+          "mean": 64.0,
+          "median": 64.0,
+          "stdev": 0.0
+        },
+        "Hout": {
+          "n": 3,
+          "min": 64.0,
+          "max": 64.0,
+          "mean": 64.0,
+          "median": 64.0,
+          "stdev": 0.0
+        },
+        "K": {
+          "n": 3,
+          "min": 64.0,
+          "max": 64.0,
+          "mean": 64.0,
+          "median": 64.0,
+          "stdev": 0.0
+        },
+        "N": {
+          "n": 3,
+          "min": 8.0,
+          "max": 8.0,
+          "mean": 8.0,
+          "median": 8.0,
+          "stdev": 0.0
+        },
+        "R": {
+          "n": 3,
+          "min": 3.0,
+          "max": 3.0,
+          "mean": 3.0,
+          "median": 3.0,
+          "stdev": 0.0
+        },
+        "S": {
+          "n": 3,
+          "min": 3.0,
+          "max": 3.0,
+          "mean": 3.0,
+          "median": 3.0,
+          "stdev": 0.0
+        },
+        "W": {
+          "n": 3,
+          "min": 64.0,
+          "max": 64.0,
+          "mean": 64.0,
+          "median": 64.0,
+          "stdev": 0.0
+        },
+        "Wout": {
+          "n": 3,
+          "min": 64.0,
+          "max": 64.0,
+          "mean": 64.0,
+          "median": 64.0,
+          "stdev": 0.0
+        },
+        "checksum": {
+          "n": 3,
+          "min": -1.3e-05,
+          "max": -1.3e-05,
+          "mean": -1.3e-05,
+          "median": -1.3e-05,
+          "stdev": 0.0
+        },
+        "gflops": {
+          "n": 3,
+          "min": 14178.46,
+          "max": 14208.35,
+          "mean": 14189.276666666667,
+          "median": 14181.02,
+          "stdev": 13.527316396421627
+        },
+        "pad": {
+          "n": 3,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "stdev": 0.0
+        },
+        "stride": {
+          "n": 3,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "stdev": 0.0
+        },
+        "time_ms": {
+          "n": 3,
+          "min": 0.170035,
+          "max": 0.170394,
+          "mean": 0.17026399999999997,
+          "median": 0.170363,
+          "stdev": 0.00016242126297583755
+        }
+      },
+      "time_ms": 0.170363,
+      "time_ms_min": 0.170035,
+      "time_ms_max": 0.170394,
+      "time_cv_pct": 0.09533834399243825,
+      "flops": 2415919104,
+      "bytes": 16924672,
+      "gflops": 14181.00822361663,
+      "tflops": 14.18100822361663,
+      "gflops_self_reported_median": 14181.02,
+      "gbps": 99.34476382782647,
+      "checksum_median": -1.3e-05,
+      "stdout_sample": "time_ms=0.170035 gflops=14208.35 checksum=-0.000013 N=8 C=64 H=64 W=64 K=64 R=3 S=3 stride=1 pad=1 Hout=64 Wout=64",
+      "speedup_vs_baseline": 9.102193551416683,
+      "baseline_name": "baseline_naive"
+    }
+  ],
+  "table_markdown": "| variant | time_ms | GFLOPS | GB/s | speedup | CV% |\n|---|---|---|---|---|---|\n| baseline_naive | 1.5507 | 1558.0 | 10.9 | 1.00x | 0.8 |\n| v2_smem | 0.9449 | 2556.7 | 17.9 | 1.64x | 0.7 |\n| v3_reg4x4 | 0.1761 | 13721.6 | 96.1 | 8.81x | 0.0 |\n| v4_reg2ch | 0.1970 | 12261.2 | 85.9 | 7.87x | 0.1 |\n| v5_vec | 0.1704 | 14181.0 | 99.3 | 9.10x | 0.1 |"
+}

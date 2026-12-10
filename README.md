@@ -1,15 +1,67 @@
 # CA_homework
 
-体系结构大作业。
+《高等计算机系统结构》2026 课程实验与大作业。
+
+**实验报告：[`实验报告.md`](./实验报告.md)**（GEM5 / CUDA / AI for Research 三部分，含全部实测数据）。
 
 ## 目录
 
-| 目录 | 内容 |
+| 目录 / 文件 | 内容 |
 | --- | --- |
-| [`FP16_GEMM_TensorCore/`](./FP16_GEMM_TensorCore/) | 在 Tensor Core 上逐步优化的 FP16 GEMM（v1–v8），并与 cuBLAS、CUTLASS 对照 |
-| [`gem-5/`](./gem-5/) | gem5 模拟器源码，含环境配置与编译步骤（见 [`gem-5/README.md`](./gem-5/README.md)） |
-| [`AI4Research/`](./AI4Research/) | AI4Research 方向的工作记录（目前只有 README） |
+| [`实验报告.md`](./实验报告.md) | 课程实验报告（Markdown），含三部分的结果、分析与复现命令 |
+| [`gem5_lab/`](./gem5_lab/) | **GEM5 Part**：x86 SE 模式下的 GEMM（128×128×80, FP32）Baseline + 软件优化 + 缓存优化 |
+| [`cuda_lab/`](./cuda_lab/) | **CUDA Part**：GEMM（20480×2048×8192, FP32）Baseline + 三种调优 + CPU 对比 + NCU 分析 |
+| [`AI4Research/`](./AI4Research/) | **AI for Research Part**：通用 GPU 算子优化 Skill + GEMM/CONV2D 双算子验证 |
+| [`FP16_GEMM_TensorCore/`](./FP16_GEMM_TensorCore/) | 选做：在 Tensor Core 上逐步优化的 FP16 GEMM（v1–v8），并与 cuBLAS、CUTLASS 对照 |
+| [`gem-5/`](./gem-5/) | gem5 模拟器源码，含环境配置、Hello World 验证与运行说明（见 [`gem-5/README.md`](./gem-5/README.md)） |
 | [`docs/`](./docs/) | 课程实验指导与实验要求的 Markdown 版（便于检索、复制代码） |
+
+## 三部分速览
+
+### GEM5 Part（[`gem5_lab/`](./gem5_lab/)）
+
+gem5 25.1.0.1，x86 SE 模式，2 GHz TimingSimpleCPU，`M=N=128, K=80`，FP32。
+42 次有效模拟，全部与原生运行 checksum 逐位一致。
+
+| 优化 | 结果 | 相对 Baseline |
+| --- | --- | --- |
+| Baseline（i-j-k，L1 32K/L2 512K/L3 4M） | 16.88 ms，IPC 0.29，L1D 命中 49.06% | 1.00× |
+| 软件：循环重排 i-k-j | 9.24 ms，IPC 0.60，L1D 命中 97.86% | 1.83× |
+| 软件：B 转置 + 分块 + 寄存器分块 | 10.00 ms，L1D 命中 99.58% | 1.69× |
+| 硬件：L1D 32K → 64K（装下 40 KiB 的 B） | 8.01 ms | **2.10×** |
+| 硬件：受限容量下 BRRIP 替换策略 | 11.21 ms（LRU 17.00 ms） | 1.52×（同配置） |
+| 选做：乱序核 O3 + 分块 | 2.52 ms | **6.71×** |
+
+复现：`bash gem5_lab/scripts/build.sh && bash gem5_lab/scripts/run_sweep.sh && bash gem5_lab/scripts/run_sweep2.sh`
+
+### CUDA Part（[`cuda_lab/`](./cuda_lab/)）
+
+RTX A6000（SM 8.6），CUDA 12.8，`M=20480, N=2048, K=8192`，FP32。
+
+| 版本 | 手段 | 耗时 | GFLOPS | 加速比 |
+| --- | --- | --- | --- | --- |
+| v1_naive | 全局直访 Baseline | 320.36 ms | 2 145.05 | 1.00× |
+| v2_shared | 共享内存分块 | 290.08 ms | 2 369.00 | 1.10× |
+| v3_blocktile | + 寄存器分块 8×8 | 43.67 ms | 15 735.52 | 7.34× |
+| v4_prefetch | + float4 + 双缓冲预取 | **39.01 ms** | **17 615.54** | **8.21×** |
+
+CPU 朴素实现 53.3 s / 12.89 GFLOPS，GPU Baseline 相对 CPU 加速 166.4×。
+NCU 分析见 [`cuda_lab/ncu_summary.md`](./cuda_lab/ncu_summary.md)。
+
+复现：`cd cuda_lab && ./run_all.sh`
+
+### AI for Research Part（[`AI4Research/`](./AI4Research/)）
+
+v1.0.0 通用算子优化 Skill（`skill/SKILL.md` + 5 个辅助脚本），用**同一版本**验证两个算子：
+
+| 算子 | Baseline | 优化版 | 加速比 | Roofline 利用率 |
+| --- | --- | --- | --- | --- |
+| GEMM 4096³ | 63.42 ms | 7.89 ms | **8.03×** | 45.0% |
+| CONV2D N8C64H64W64K64R3S3 | 1.551 ms | 0.170 ms | **9.10×** | 36.6% |
+
+完整分析见 [`AI4Research/results/skill_validation.md`](./AI4Research/results/skill_validation.md)。
+
+复现：`bash AI4Research/reproduce_all.sh`
 
 ## 大作业材料
 
@@ -24,18 +76,13 @@
 
 ## 环境
 
-FP16 GEMM 部分在 NVIDIA RTX A6000（SM 8.6）、CUDA 12.8 上完成，代码使用 C++17 / CUDA。
-各版本目录中的 `FP16_GEMM_TensorCore_run.sh` 会就地编译并运行；仓库不包含编译产物
-（可执行文件、Nsight Compute 的 `.ncu-rep` 报告），需要时按各目录 README 重新生成。
+三部分都在同一台服务器上完成：Ubuntu 24.04，2× Intel Xeon Gold 6330（112 线程），629 GB 内存，
+8× NVIDIA RTX A6000（SM 8.6），CUDA 12.8，Nsight Compute 2025.1，gcc 13.3，Python 3.12。
 
-gem5 部分需要 Python 虚拟环境与 scons：
-
-```bash
-cd gem-5
-python3 -m venv venv_gem5 && source venv_gem5/bin/activate
-pip install -r requirements.txt
-scons build/ALL/gem5.opt -j$(nproc)          # macOS 上用 -j$(sysctl -n hw.ncpu)
-build/ALL/gem5.opt configs/learning_gem5/part1/simple.py
-```
-
-编译产物（`build/`、`m5out/` 等）由 gem5 自带的 `.gitignore` 排除，不会提交。
+- CUDA 部分与 AI Skill 部分使用 CUDA 12.8、`-arch=sm_86`，未开启 `--use_fast_math`。
+- gem5 部分使用 gem5 25.1.0.1 的 `build/ALL/gem5.opt`；被测程序用
+  `gcc -O2 -fno-tree-vectorize -static` 编译（`-static` 为 SE 模式要求，
+  关闭自动向量化是为了隔离访存行为的影响，理由见 [`gem5_lab/README.md`](./gem5_lab/README.md)）。
+- 仓库不包含编译产物（可执行文件、`build/`、`.ncu-rep`），需要用各目录的脚本重新生成；
+  但 gem5 每次模拟的 `stats.txt`、CUDA 的 `result.log`、NCU 原始 CSV 等**原始数据都保留**，
+  报告中的所有数字都可追溯。

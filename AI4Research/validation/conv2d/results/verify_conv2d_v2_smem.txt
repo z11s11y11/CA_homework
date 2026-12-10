@@ -1,0 +1,14 @@
+====================================================================
+Verification: conv2d_v2_smem
+====================================================================
+elements      : 2097152 (shape 8,64,64,64)
+tolerance     : atol=0.01 rtol=0.001
+max abs error : 1.335144e-05
+max rel error : 5.359952e-02
+rmse          : 1.262126e-06
+mean abs error: 8.978317e-07
+violations    : 0 / 2097152
+max tol ratio : 0.001  (<=1 means every element within atol+rtol*|ref|)
+RESULT        : PASS
+====================================================================
+JSON written to results/verify_conv2d_v2_smem.json

@@ -1,0 +1,27 @@
+Global frequency set at 1000000000000 ticks per second
+warn: No dot file generated. Please install pydot to generate the dot file and pdf.
+src/mem/dram_interface.cc:690: warn: DRAM device capacity (8192 Mbytes) does not match the address range assigned (512 Mbytes)
+src/base/statistics.hh:279: warn: One of the stats is a legacy stat. Legacy stat is a stat that does not belong to any statistics::Group. Legacy stat is deprecated.
+src/base/remote_gdb.cc:418: warn: Sockets disabled, not accepting gdb connections
+gem5 Simulator System.  https://www.gem5.org
+gem5 is copyrighted software; use the --copyright option for details.
+
+gem5 version 25.1.0.1
+gem5 compiled Dec  7 2026 11:20:13
+gem5 started Dec 10 2026 15:29:30
+gem5 executing on ais1-G5500-V6, pid 2434884
+command line: /home/zhangshuyi/CA_homework/gem-5/build/ALL/gem5.opt --outdir=/home/zhangshuyi/CA_homework/gem5_lab/results/gemm_baseline__l1d32k_l2_128kib__TimingSimple /home/zhangshuyi/CA_homework/gem5_lab/configs/run_gemm.py --binary /home/zhangshuyi/CA_homework/gem5_lab/bin/gemm_baseline --cpu TimingSimple --l1d_size 32KiB --l1_assoc 8 --l2_size 128KiB --l2_assoc 8 --l3_size 0
+
+info: Standard input is not a terminal, disabling listeners.
+=== gem5 SE: gemm_baseline (cpu=TimingSimple, l1d=32KiB, l2=128KiB, l3=0, l2_rp=LRU) ===
+src/sim/syscall_emul.cc:86: warn: ignoring syscall set_robust_list(...)
+src/sim/syscall_emul.cc:86: warn: ignoring syscall rseq(...)
+src/sim/mem_state.cc:443: info: Increasing stack size by one page.
+src/sim/syscall_emul.hh:1127: warn: readlink() called on '/proc/self/exe' may yield unexpected results in various settings.
+      Returning '/home/zhangshuyi/CA_homework/gem5_lab/bin/gemm_baseline'
+src/sim/syscall_emul.cc:86: warn: ignoring syscall mprotect(...)
+GEMM baseline_ijk M=128 N=128 K=80
+checksum 458.529855420813
+c00 -1.047745466 c11 3.346226692 clast -1.295038939
+DONE
+Exiting @ tick 16873729000 because exiting with last active thread context

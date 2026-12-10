@@ -1,0 +1,539 @@
+{
+  "manifest": "manifest.json",
+  "generated_at": "2026-12-10 15:28:01",
+  "repeat_per_variant": 3,
+  "baseline": "baseline_naive",
+  "variants": [
+    {
+      "name": "baseline_naive",
+      "description": "one thread per output, direct global loads, no reuse",
+      "exe": "build/gemm_baseline",
+      "args": [
+        "4096",
+        "4096",
+        "4096",
+        "--repeat",
+        "5"
+      ],
+      "runs": 3,
+      "raw_runs": [
+        {
+          "time_ms": 62.886913,
+          "gflops": 2185.49,
+          "checksum": -0.002919,
+          "M": 4096.0,
+          "N": 4096.0,
+          "K": 4096.0,
+          "_wall_s": 1.4830043315887451
+        },
+        {
+          "time_ms": 63.458099,
+          "gflops": 2165.82,
+          "checksum": -0.002919,
+          "M": 4096.0,
+          "N": 4096.0,
+          "K": 4096.0,
+          "_wall_s": 1.3255767822265625
+        },
+        {
+          "time_ms": 63.423485,
+          "gflops": 2167.0,
+          "checksum": -0.002919,
+          "M": 4096.0,
+          "N": 4096.0,
+          "K": 4096.0,
+          "_wall_s": 1.3773329257965088
+        }
+      ],
+      "stats": {
+        "K": {
+          "n": 3,
+          "min": 4096.0,
+          "max": 4096.0,
+          "mean": 4096.0,
+          "median": 4096.0,
+          "stdev": 0.0
+        },
+        "M": {
+          "n": 3,
+          "min": 4096.0,
+          "max": 4096.0,
+          "mean": 4096.0,
+          "median": 4096.0,
+          "stdev": 0.0
+        },
+        "N": {
+          "n": 3,
+          "min": 4096.0,
+          "max": 4096.0,
+          "mean": 4096.0,
+          "median": 4096.0,
+          "stdev": 0.0
+        },
+        "checksum": {
+          "n": 3,
+          "min": -0.002919,
+          "max": -0.002919,
+          "mean": -0.002919,
+          "median": -0.002919,
+          "stdev": 0.0
+        },
+        "gflops": {
+          "n": 3,
+          "min": 2165.82,
+          "max": 2185.49,
+          "mean": 2172.77,
+          "median": 2167.0,
+          "stdev": 9.007289640433688
+        },
+        "time_ms": {
+          "n": 3,
+          "min": 62.886913,
+          "max": 63.458099,
+          "mean": 63.25616566666667,
+          "median": 63.423485,
+          "stdev": 0.2614831812683596
+        }
+      },
+      "time_ms": 63.423485,
+      "time_ms_min": 62.886913,
+      "time_ms_max": 63.458099,
+      "time_cv_pct": 0.41228132018976826,
+      "flops": 137438953472,
+      "bytes": 201326592,
+      "gflops": 2167.0041227157417,
+      "tflops": 2.1670041227157415,
+      "gflops_self_reported_median": 2167.0,
+      "gbps": 3.1743224453843872,
+      "checksum_median": -0.002919,
+      "stdout_sample": "time_ms=62.886913 gflops=2185.49 checksum=-0.002919 M=4096 N=4096 K=4096",
+      "speedup_vs_baseline": 1.0,
+      "baseline_name": "baseline_naive"
+    },
+    {
+      "name": "v2_smem",
+      "description": "+ coalesced loads and 32x32 shared-memory tiling",
+      "exe": "build/gemm_v2_smem",
+      "args": [
+        "4096",
+        "4096",
+        "4096",
+        "--repeat",
+        "15"
+      ],
+      "runs": 3,
+      "raw_runs": [
+        {
+          "time_ms": 46.666275,
+          "gflops": 2945.15,
+          "checksum": -0.002919,
+          "M": 4096.0,
+          "N": 4096.0,
+          "K": 4096.0,
+          "_wall_s": 1.6813204288482666
+        },
+        {
+          "time_ms": 46.827248,
+          "gflops": 2935.02,
+          "checksum": -0.002919,
+          "M": 4096.0,
+          "N": 4096.0,
+          "K": 4096.0,
+          "_wall_s": 1.6897082328796387
+        },
+        {
+          "time_ms": 46.84568,
+          "gflops": 2933.87,
+          "checksum": -0.002919,
+          "M": 4096.0,
+          "N": 4096.0,
+          "K": 4096.0,
+          "_wall_s": 1.6349995136260986
+        }
+      ],
+      "stats": {
+        "K": {
+          "n": 3,
+          "min": 4096.0,
+          "max": 4096.0,
+          "mean": 4096.0,
+          "median": 4096.0,
+          "stdev": 0.0
+        },
+        "M": {
+          "n": 3,
+          "min": 4096.0,
+          "max": 4096.0,
+          "mean": 4096.0,
+          "median": 4096.0,
+          "stdev": 0.0
+        },
+        "N": {
+          "n": 3,
+          "min": 4096.0,
+          "max": 4096.0,
+          "mean": 4096.0,
+          "median": 4096.0,
+          "stdev": 0.0
+        },
+        "checksum": {
+          "n": 3,
+          "min": -0.002919,
+          "max": -0.002919,
+          "mean": -0.002919,
+          "median": -0.002919,
+          "stdev": 0.0
+        },
+        "gflops": {
+          "n": 3,
+          "min": 2933.87,
+          "max": 2945.15,
+          "mean": 2938.013333333334,
+          "median": 2935.02,
+          "stdev": 5.068177406348656
+        },
+        "time_ms": {
+          "n": 3,
+          "min": 46.666275,
+          "max": 46.84568,
+          "mean": 46.77973433333333,
+          "median": 46.827248,
+          "stdev": 0.08057998054245417
+        }
+      },
+      "time_ms": 46.827248,
+      "time_ms_min": 46.666275,
+      "time_ms_max": 46.84568,
+      "time_cv_pct": 0.17207925723598827,
+      "flops": 137438953472,
+      "bytes": 201326592,
+      "gflops": 2935.0209406284134,
+      "tflops": 2.9350209406284136,
+      "gflops_self_reported_median": 2935.02,
+      "gbps": 4.299347080998653,
+      "checksum_median": -0.002919,
+      "stdout_sample": "time_ms=46.666275 gflops=2945.15 checksum=-0.002919 M=4096 N=4096 K=4096",
+      "speedup_vs_baseline": 1.3544141009525053,
+      "baseline_name": "baseline_naive"
+    },
+    {
+      "name": "v3_reg4x4",
+      "description": "+ 64x64 block, 4x4 register tile, float4 loads",
+      "exe": "build/gemm_v3_reg",
+      "args": [
+        "4096",
+        "4096",
+        "4096",
+        "--repeat",
+        "20"
+      ],
+      "runs": 3,
+      "raw_runs": [
+        {
+          "time_ms": 9.627238,
+          "gflops": 14276.05,
+          "checksum": -0.002919,
+          "M": 4096.0,
+          "N": 4096.0,
+          "K": 4096.0,
+          "_wall_s": 1.019191026687622
+        },
+        {
+          "time_ms": 9.628057,
+          "gflops": 14274.84,
+          "checksum": -0.002919,
+          "M": 4096.0,
+          "N": 4096.0,
+          "K": 4096.0,
+          "_wall_s": 0.9579463005065918
+        },
+        {
+          "time_ms": 9.624269,
+          "gflops": 14280.46,
+          "checksum": -0.002919,
+          "M": 4096.0,
+          "N": 4096.0,
+          "K": 4096.0,
+          "_wall_s": 0.9524514675140381
+        }
+      ],
+      "stats": {
+        "K": {
+          "n": 3,
+          "min": 4096.0,
+          "max": 4096.0,
+          "mean": 4096.0,
+          "median": 4096.0,
+          "stdev": 0.0
+        },
+        "M": {
+          "n": 3,
+          "min": 4096.0,
+          "max": 4096.0,
+          "mean": 4096.0,
+          "median": 4096.0,
+          "stdev": 0.0
+        },
+        "N": {
+          "n": 3,
+          "min": 4096.0,
+          "max": 4096.0,
+          "mean": 4096.0,
+          "median": 4096.0,
+          "stdev": 0.0
+        },
+        "checksum": {
+          "n": 3,
+          "min": -0.002919,
+          "max": -0.002919,
+          "mean": -0.002919,
+          "median": -0.002919,
+          "stdev": 0.0
+        },
+        "gflops": {
+          "n": 3,
+          "min": 14274.84,
+          "max": 14280.46,
+          "mean": 14277.116666666667,
+          "median": 14276.05,
+          "stdev": 2.4151512490015827
+        },
+        "time_ms": {
+          "n": 3,
+          "min": 9.624269,
+          "max": 9.628057,
+          "mean": 9.626521333333335,
+          "median": 9.627238,
+          "stdev": 0.0016273586642846917
+        }
+      },
+      "time_ms": 9.627238,
+      "time_ms_min": 9.624269,
+      "time_ms_max": 9.628057,
+      "time_cv_pct": 0.016903692048380766,
+      "flops": 137438953472,
+      "bytes": 201326592,
+      "gflops": 14276.052329027287,
+      "tflops": 14.276052329027287,
+      "gflops_self_reported_median": 14276.05,
+      "gbps": 20.912186028848566,
+      "checksum_median": -0.002919,
+      "stdout_sample": "time_ms=9.627238 gflops=14276.05 checksum=-0.002919 M=4096 N=4096 K=4096",
+      "speedup_vs_baseline": 6.587921167005532,
+      "baseline_name": "baseline_naive"
+    },
+    {
+      "name": "v4_128x128_8x8",
+      "description": "+ 128x128 block, 8x8 register tile, float4 loads",
+      "exe": "build/gemm_v4_vec",
+      "args": [
+        "4096",
+        "4096",
+        "4096",
+        "--repeat",
+        "30"
+      ],
+      "runs": 3,
+      "raw_runs": [
+        {
+          "time_ms": 9.37844,
+          "gflops": 14654.78,
+          "checksum": -0.002919,
+          "M": 4096.0,
+          "N": 4096.0,
+          "K": 4096.0,
+          "_wall_s": 1.0558018684387207
+        },
+        {
+          "time_ms": 9.4265,
+          "gflops": 14580.06,
+          "checksum": -0.002919,
+          "M": 4096.0,
+          "N": 4096.0,
+          "K": 4096.0,
+          "_wall_s": 1.0591528415679932
+        },
+        {
+          "time_ms": 9.43848,
+          "gflops": 14561.56,
+          "checksum": -0.002919,
+          "M": 4096.0,
+          "N": 4096.0,
+          "K": 4096.0,
+          "_wall_s": 1.0774052143096924
+        }
+      ],
+      "stats": {
+        "K": {
+          "n": 3,
+          "min": 4096.0,
+          "max": 4096.0,
+          "mean": 4096.0,
+          "median": 4096.0,
+          "stdev": 0.0
+        },
+        "M": {
+          "n": 3,
+          "min": 4096.0,
+          "max": 4096.0,
+          "mean": 4096.0,
+          "median": 4096.0,
+          "stdev": 0.0
+        },
+        "N": {
+          "n": 3,
+          "min": 4096.0,
+          "max": 4096.0,
+          "mean": 4096.0,
+          "median": 4096.0,
+          "stdev": 0.0
+        },
+        "checksum": {
+          "n": 3,
+          "min": -0.002919,
+          "max": -0.002919,
+          "mean": -0.002919,
+          "median": -0.002919,
+          "stdev": 0.0
+        },
+        "gflops": {
+          "n": 3,
+          "min": 14561.56,
+          "max": 14654.78,
+          "mean": 14598.800000000001,
+          "median": 14580.06,
+          "stdev": 40.29791392450371
+        },
+        "time_ms": {
+          "n": 3,
+          "min": 9.37844,
+          "max": 9.43848,
+          "mean": 9.414473333333333,
+          "median": 9.4265,
+          "stdev": 0.02594456826047111
+        }
+      },
+      "time_ms": 9.4265,
+      "time_ms_min": 9.37844,
+      "time_ms_max": 9.43848,
+      "time_cv_pct": 0.27523013059429385,
+      "flops": 137438953472,
+      "bytes": 201326592,
+      "gflops": 14580.061896992522,
+      "tflops": 14.580061896992522,
+      "gflops_self_reported_median": 14580.06,
+      "gbps": 21.357512544422637,
+      "checksum_median": -0.002919,
+      "stdout_sample": "time_ms=9.378440 gflops=14654.78 checksum=-0.002919 M=4096 N=4096 K=4096",
+      "speedup_vs_baseline": 6.728211425237362,
+      "baseline_name": "baseline_naive"
+    },
+    {
+      "name": "v5_cpasync",
+      "description": "+ double-buffered cp.async prefetch",
+      "exe": "build/gemm_v5_async",
+      "args": [
+        "4096",
+        "4096",
+        "4096",
+        "--repeat",
+        "30"
+      ],
+      "runs": 3,
+      "raw_runs": [
+        {
+          "time_ms": 7.906065,
+          "gflops": 17383.99,
+          "checksum": -0.002919,
+          "M": 4096.0,
+          "N": 4096.0,
+          "K": 4096.0,
+          "_wall_s": 1.0301084518432617
+        },
+        {
+          "time_ms": 7.894118,
+          "gflops": 17410.3,
+          "checksum": -0.002919,
+          "M": 4096.0,
+          "N": 4096.0,
+          "K": 4096.0,
+          "_wall_s": 1.005967140197754
+        },
+        {
+          "time_ms": 7.89446,
+          "gflops": 17409.55,
+          "checksum": -0.002919,
+          "M": 4096.0,
+          "N": 4096.0,
+          "K": 4096.0,
+          "_wall_s": 1.016991138458252
+        }
+      ],
+      "stats": {
+        "K": {
+          "n": 3,
+          "min": 4096.0,
+          "max": 4096.0,
+          "mean": 4096.0,
+          "median": 4096.0,
+          "stdev": 0.0
+        },
+        "M": {
+          "n": 3,
+          "min": 4096.0,
+          "max": 4096.0,
+          "mean": 4096.0,
+          "median": 4096.0,
+          "stdev": 0.0
+        },
+        "N": {
+          "n": 3,
+          "min": 4096.0,
+          "max": 4096.0,
+          "mean": 4096.0,
+          "median": 4096.0,
+          "stdev": 0.0
+        },
+        "checksum": {
+          "n": 3,
+          "min": -0.002919,
+          "max": -0.002919,
+          "mean": -0.002919,
+          "median": -0.002919,
+          "stdev": 0.0
+        },
+        "gflops": {
+          "n": 3,
+          "min": 17383.99,
+          "max": 17410.3,
+          "mean": 17401.28,
+          "median": 17409.55,
+          "stdev": 12.229709726725861
+        },
+        "time_ms": {
+          "n": 3,
+          "min": 7.894118,
+          "max": 7.906065,
+          "mean": 7.898214333333333,
+          "median": 7.89446,
+          "stdev": 0.005553015176960778
+        }
+      },
+      "time_ms": 7.89446,
+      "time_ms_min": 7.894118,
+      "time_ms_max": 7.906065,
+      "time_cv_pct": 0.07034065885394034,
+      "flops": 137438953472,
+      "bytes": 201326592,
+      "gflops": 17409.54460115068,
+      "tflops": 17.40954460115068,
+      "gflops_self_reported_median": 17409.55,
+      "gbps": 25.502262599341815,
+      "checksum_median": -0.002919,
+      "stdout_sample": "time_ms=7.906065 gflops=17383.99 checksum=-0.002919 M=4096 N=4096 K=4096",
+      "speedup_vs_baseline": 8.033923156238679,
+      "baseline_name": "baseline_naive"
+    }
+  ],
+  "table_markdown": "| variant | time_ms | GFLOPS | GB/s | speedup | CV% |\n|---|---|---|---|---|---|\n| baseline_naive | 63.4235 | 2167.0 | 3.2 | 1.00x | 0.4 |\n| v2_smem | 46.8272 | 2935.0 | 4.3 | 1.35x | 0.2 |\n| v3_reg4x4 | 9.6272 | 14276.1 | 20.9 | 6.59x | 0.0 |\n| v4_128x128_8x8 | 9.4265 | 14580.1 | 21.4 | 6.73x | 0.3 |\n| v5_cpasync | 7.8945 | 17409.5 | 25.5 | 8.03x | 0.1 |"
+}

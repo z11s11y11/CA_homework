@@ -1,0 +1,15 @@
+====================================================================
+Roofline analysis: conv2d_n8c64h64w64k64r3s3
+====================================================================
+GPU                 : NVIDIA RTX A6000 (peak 38.7 TFLOPS FP32, 768.0 GB/s, 84 SMs)
+Work                : 2.416e+09 FLOP, 1.692e+07 Byte (minimum DRAM traffic)
+Arithmetic intensity: 142.75 FLOP/Byte
+Machine balance     : 50.39 FLOP/Byte (ridge point)
+Bottleneck          : COMPUTE-BOUND
+Roofline time       : 0.062427 ms  (compute roof 0.062427 ms, memory roof 0.022037 ms)
+Ceiling             : 38700.0 GFLOPS (100.0% of peak)
+--------------------------------------------------------------------
+Measured            : 0.1704 ms -> 14181.0 GFLOPS, 99.3 GB/s (traffic: minimum)
+Efficiency          : 36.6% of roofline time, 36.6% of peak FLOPs, 12.9% of peak BW
+Suggested catalog   : register-tiling, loop-unrolling, shared-memory-tiling, double-buffering/cp.async, occupancy-tuning
+JSON written to results/roofline_conv2d_measured.json

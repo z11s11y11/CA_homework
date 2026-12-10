@@ -1,0 +1,14 @@
+====================================================================
+Verification: conv2d_v5_vec
+====================================================================
+elements      : 2097152 (shape 8,64,64,64)
+tolerance     : atol=0.01 rtol=0.001
+max abs error : 3.623962e-05
+max rel error : 1.463945e-01
+rmse          : 3.387094e-06
+mean abs error: 2.361373e-06
+violations    : 0 / 2097152
+max tol ratio : 0.002  (<=1 means every element within atol+rtol*|ref|)
+RESULT        : PASS
+====================================================================
+JSON written to results/verify_conv2d_v5_vec.json

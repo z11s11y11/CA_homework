@@ -1,0 +1,15 @@
+====================================================================
+Roofline analysis: gemm_4096
+====================================================================
+GPU                 : NVIDIA RTX A6000 (peak 38.7 TFLOPS FP32, 768.0 GB/s, 84 SMs)
+Work                : 1.374e+11 FLOP, 2.013e+08 Byte (minimum DRAM traffic)
+Arithmetic intensity: 682.67 FLOP/Byte
+Machine balance     : 50.39 FLOP/Byte (ridge point)
+Bottleneck          : COMPUTE-BOUND
+Roofline time       : 3.551394 ms  (compute roof 3.551394 ms, memory roof 0.262144 ms)
+Ceiling             : 38700.0 GFLOPS (100.0% of peak)
+--------------------------------------------------------------------
+Measured            : 7.8945 ms -> 17409.5 GFLOPS, 25.5 GB/s (traffic: minimum)
+Efficiency          : 45.0% of roofline time, 45.0% of peak FLOPs, 3.3% of peak BW
+Suggested catalog   : register-tiling, loop-unrolling, shared-memory-tiling, double-buffering/cp.async, occupancy-tuning
+JSON written to results/roofline_gemm_measured.json

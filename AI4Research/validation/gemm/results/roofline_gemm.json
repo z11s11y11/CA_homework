@@ -1,0 +1,36 @@
+{
+  "name": "gemm_4096",
+  "gpu": {
+    "preset": "a6000",
+    "peak_tflops": 38.7,
+    "peak_bw_gbs": 768.0,
+    "sm_count": 84,
+    "gpu": "NVIDIA RTX A6000"
+  },
+  "workload": {
+    "flops": 137438953472.0,
+    "bytes": 201326592.0
+  },
+  "arithmetic_intensity_flop_per_byte": 682.6666666666666,
+  "machine_balance_flop_per_byte": 50.390625,
+  "ridge_point": {
+    "ai_flop_per_byte": 50.390625,
+    "gflops_at_ridge": 38700.0
+  },
+  "bound": "compute-bound",
+  "roofline_time_ms": 3.5513941465633074,
+  "time_compute_roof_ms": 3.5513941465633074,
+  "time_memory_roof_ms": 0.26214400000000004,
+  "ceiling_gflops": 38700.0,
+  "ceiling_utilization_pct": 100.0,
+  "efficiency": {},
+  "latency_risk": false,
+  "notes": [],
+  "suggested_catalog_entries": [
+    "register-tiling",
+    "loop-unrolling",
+    "shared-memory-tiling",
+    "double-buffering/cp.async",
+    "occupancy-tuning"
+  ]
+}

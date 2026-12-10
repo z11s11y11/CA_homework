@@ -1,0 +1,14 @@
+{
+  "operator": "conv2d",
+  "expression": "Y = Conv2D(X, W)",
+  "dtype": "float32",
+  "layout": "X[N,C,H,W], W[K,C,R,S], Y[N,K,Hout,Wout], NCHW, row-major",
+  "shape": {"N": 8, "C": 64, "H": 64, "W": 64, "K": 64, "R": 3, "S": 3, "stride": 1, "pad": 1},
+  "output_shape": {"Hout": 64, "Wout": 64},
+  "semantics": "Y[n,k,oh,ow] = sum_{c,r,s} X[n,c,oh*stride-pad+r,ow*stride-pad+s] * W[k,c,r,s]",
+  "flops": 2415919104,
+  "ideal_bytes": 16924672,
+  "reference": "ref/conv_ref.cpp (CPU, double accumulate, float output)",
+  "tolerance": {"atol": 0.01, "rtol": 0.001},
+  "machine": {"gpu": "NVIDIA RTX A6000", "arch": "sm_86", "fp32_tflops": 38.7, "bw_gbs": 768}
+}

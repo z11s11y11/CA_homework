@@ -1,0 +1,45 @@
+{
+  "name": "conv2d_n8c64h64w64k64r3s3",
+  "gpu": {
+    "preset": "a6000",
+    "peak_tflops": 38.7,
+    "peak_bw_gbs": 768.0,
+    "sm_count": 84,
+    "gpu": "NVIDIA RTX A6000"
+  },
+  "workload": {
+    "flops": 2415919104.0,
+    "bytes": 16924672.0
+  },
+  "arithmetic_intensity_flop_per_byte": 142.7454017424976,
+  "machine_balance_flop_per_byte": 50.390625,
+  "ridge_point": {
+    "ai_flop_per_byte": 50.390625,
+    "gflops_at_ridge": 38700.0
+  },
+  "bound": "compute-bound",
+  "roofline_time_ms": 0.06242685023255813,
+  "time_compute_roof_ms": 0.06242685023255813,
+  "time_memory_roof_ms": 0.022037333333333332,
+  "ceiling_gflops": 38700.0,
+  "ceiling_utilization_pct": 100.0,
+  "efficiency": {
+    "measured_ms": 0.170363,
+    "achieved_tflops": 14.181008223616633,
+    "achieved_bw_gbs": 99.34476382782648,
+    "achieved_ai_flop_per_byte": 142.7454017424976,
+    "pct_of_roofline_time": 36.64343210236856,
+    "pct_of_peak_tflops": 36.643432102368564,
+    "pct_of_peak_bw": 12.935516123414907,
+    "dram_traffic_source": "minimum"
+  },
+  "latency_risk": false,
+  "notes": [],
+  "suggested_catalog_entries": [
+    "register-tiling",
+    "loop-unrolling",
+    "shared-memory-tiling",
+    "double-buffering/cp.async",
+    "occupancy-tuning"
+  ]
+}

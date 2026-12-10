@@ -1,0 +1,14 @@
+====================================================================
+Verification: gemm_baseline_naive
+====================================================================
+elements      : 16777216 (shape 4096,4096)
+tolerance     : atol=0.01 rtol=0.001
+max abs error : 3.738403e-04
+max rel error : 1.675761e+01
+rmse          : 2.445402e-05
+mean abs error: 1.715095e-05
+violations    : 0 / 16777216
+max tol ratio : 0.017  (<=1 means every element within atol+rtol*|ref|)
+RESULT        : PASS
+====================================================================
+JSON written to results/verify_gemm_baseline_naive.json

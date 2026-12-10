@@ -1,0 +1,124 @@
+############ G. L2 容量扫描（baseline） ############
+----------------------------------------------------------------
+[run] gemm_baseline__l1d32k_l2_32kib__TimingSimple
+[ok ] checksum 一致: 458.529855420813
+----------------------------------------------------------------
+[run] gemm_baseline__l1d32k_l2_64kib__TimingSimple
+[ok ] checksum 一致: 458.529855420813
+----------------------------------------------------------------
+[run] gemm_baseline__l1d32k_l2_128kib__TimingSimple
+[ok ] checksum 一致: 458.529855420813
+----------------------------------------------------------------
+[run] gemm_baseline__l1d32k_l2_256kib__TimingSimple
+[ok ] checksum 一致: 458.529855420813
+----------------------------------------------------------------
+[run] gemm_baseline__l1d32k_l2_512kib__TimingSimple
+[ok ] checksum 一致: 458.529855420813
+----------------------------------------------------------------
+[run] gemm_baseline__l1d32k_l2_1mib__TimingSimple
+[ok ] checksum 一致: 458.529855420813
+############ H. L1D 容量扫描（baseline） ############
+----------------------------------------------------------------
+[run] gemm_baseline__l1d_8kib_l2_512k__TimingSimple
+[ok ] checksum 一致: 458.529855420813
+----------------------------------------------------------------
+[run] gemm_baseline__l1d_16kib_l2_512k__TimingSimple
+[ok ] checksum 一致: 458.529855420813
+----------------------------------------------------------------
+[run] gemm_baseline__l1d_32kib_l2_512k__TimingSimple
+[ok ] checksum 一致: 458.529855420813
+----------------------------------------------------------------
+[run] gemm_baseline__l1d_48kib_l2_512k__TimingSimple
+!! 失败 rc=1 见 /home/zhangshuyi/CA_homework/gem5_lab/results/gemm_baseline__l1d_48kib_l2_512k__TimingSimple.log
+----------------------------------------------------------------
+[run] gemm_baseline__l1d_64kib_l2_512k__TimingSimple
+[ok ] checksum 一致: 458.529855420813
+----------------------------------------------------------------
+[run] gemm_baseline__l1d_128kib_l2_512k__TimingSimple
+[ok ] checksum 一致: 458.529855420813
+############ I. 相联度扫描（L1D 8KiB） ############
+----------------------------------------------------------------
+[run] gemm_baseline__l1d8k_assoc1__TimingSimple
+[ok ] checksum 一致: 458.529855420813
+----------------------------------------------------------------
+[run] gemm_baseline__l1d8k_assoc2__TimingSimple
+[ok ] checksum 一致: 458.529855420813
+----------------------------------------------------------------
+[run] gemm_baseline__l1d8k_assoc4__TimingSimple
+[ok ] checksum 一致: 458.529855420813
+############ J. 替换策略对比（L2=64KiB 受限） ############
+----------------------------------------------------------------
+[run] gemm_baseline__l1d32k_l2_64k_rpLRU__TimingSimple
+[ok ] checksum 一致: 458.529855420813
+----------------------------------------------------------------
+[run] gemm_baseline__l1d32k_l2_64k_rpRandom__TimingSimple
+[ok ] checksum 一致: 458.529855420813
+----------------------------------------------------------------
+[run] gemm_baseline__l1d32k_l2_64k_rpRRIP__TimingSimple
+[ok ] checksum 一致: 458.529855420813
+----------------------------------------------------------------
+[run] gemm_baseline__l1d32k_l2_64k_rpBRRIP__TimingSimple
+[ok ] checksum 一致: 458.529855420813
+----------------------------------------------------------------
+[run] gemm_baseline__l1d32k_l2_64k_rpFIFO__TimingSimple
+[ok ] checksum 一致: 458.529855420813
+----------------------------------------------------------------
+[run] gemm_baseline__l1d32k_l2_64k_rpMRU__TimingSimple
+[ok ] checksum 一致: 458.529855420813
+----------------------------------------------------------------
+[run] gemm_baseline__l1d32k_l2_64k_rpLIP__TimingSimple
+[ok ] checksum 一致: 458.529855420813
+############ K. 软件优化 + 64KiB L1D ############
+----------------------------------------------------------------
+[run] gemm_looporder__l1d_64kib_l2_512k__TimingSimple
+[ok ] checksum 一致: 458.529855420813
+----------------------------------------------------------------
+[run] gemm_blocked__l1d_64kib_l2_512k__TimingSimple
+[ok ] checksum 一致: 458.529855420813
+
+############ 汇总 ############
+已写出 CSV: /home/zhangshuyi/CA_homework/gem5_lab/results/summary.csv
+已写出 JSON: /home/zhangshuyi/CA_homework/gem5_lab/results/summary.json
+run	simSeconds	numCycles	ipc	l1d_hit_rate	l2_hit_rate	l3_hit_rate	GFLOPS
+gemm_baseline__l1_32k_l2_256k__TimingSimple	0.0168	3.3587e+07	0.2940	0.4906	0.9972	-	0.1561
+gemm_baseline__l1_32k_l2_512k_l3_4m__O3	0.0032	6.3301e+06	1.5598	0.4584	0.9971	0	0.8283
+gemm_baseline__l1_32k_l2_512k_l3_4m__TimingSimple	0.0169	3.3758e+07	0.2925	0.4906	0.9972	0	0.1553
+gemm_baseline__l1_64k_l2_1m_l3_8m__TimingSimple	0.0081	1.6187e+07	0.6100	0.9976	0.4614	0	0.3239
+gemm_baseline__l1d32k_l2_128kib__TimingSimple	0.0169	3.3747e+07	0.2926	0.4906	0.9962	-	0.1554
+gemm_baseline__l1d32k_l2_1mib__TimingSimple	0.0168	3.3587e+07	0.2940	0.4906	0.9972	-	0.1561
+gemm_baseline__l1d32k_l2_256kib__TimingSimple	0.0168	3.3587e+07	0.2940	0.4906	0.9972	-	0.1561
+gemm_baseline__l1d32k_l2_32kib__TimingSimple	0.0858	1.7152e+08	0.0576	0.4906	0.0199	-	0.0306
+gemm_baseline__l1d32k_l2_512kib__TimingSimple	0.0168	3.3587e+07	0.2940	0.4906	0.9972	-	0.1561
+gemm_baseline__l1d32k_l2_64k_rpBRRIP__TimingSimple	0.0112	2.2414e+07	0.4405	0.8288	0.9851	-	0.2339
+gemm_baseline__l1d32k_l2_64k_rpFIFO__TimingSimple	0.0171	3.4246e+07	0.2883	0.4905	0.9935	-	0.1531
+gemm_baseline__l1d32k_l2_64k_rpLIP__TimingSimple	0.0169	3.3778e+07	0.2923	0.4958	0.9949	-	0.1552
+gemm_baseline__l1d32k_l2_64k_rpLRU__TimingSimple	0.0170	3.4009e+07	0.2903	0.4906	0.9947	-	0.1542
+gemm_baseline__l1d32k_l2_64k_rpMRU__TimingSimple	0.0872	1.7448e+08	0.0566	0.4833	0.0087	-	0.0300
+gemm_baseline__l1d32k_l2_64k_rpRRIP__TimingSimple	0.0169	3.3841e+07	0.2918	0.4951	0.9948	-	0.1549
+gemm_baseline__l1d32k_l2_64k_rpRandom__TimingSimple	0.0121	2.4167e+07	0.4086	0.7870	0.9839	-	0.2169
+gemm_baseline__l1d32k_l2_64kib__TimingSimple	0.0170	3.4009e+07	0.2903	0.4906	0.9947	-	0.1542
+gemm_baseline__l1d8k_assoc1__TimingSimple	0.0169	3.3748e+07	0.2926	0.4866	0.9972	-	0.1554
+gemm_baseline__l1d8k_assoc2__TimingSimple	0.0168	3.3598e+07	0.2939	0.4903	0.9972	-	0.1560
+gemm_baseline__l1d8k_assoc4__TimingSimple	0.0168	3.3598e+07	0.2939	0.4903	0.9972	-	0.1560
+gemm_baseline__l1d_128kib_l2_512k__TimingSimple	0.0080	1.5989e+07	0.6175	0.9984	0.2349	-	0.3279
+gemm_baseline__l1d_16kib_l2_512k__TimingSimple	0.0168	3.3593e+07	0.2939	0.4904	0.9972	-	0.1561
+gemm_baseline__l1d_32kib_l2_512k__TimingSimple	0.0168	3.3587e+07	0.2940	0.4906	0.9972	-	0.1561
+gemm_baseline__l1d_64kib_l2_512k__TimingSimple	0.0080	1.6017e+07	0.6165	0.9976	0.4614	-	0.3274
+gemm_baseline__l1d_8kib_l2_512k__TimingSimple	0.0168	3.3597e+07	0.2939	0.4903	0.9972	-	0.1560
+gemm_baseline__nocache__TimingSimple	0.7270	1.4540e+09	0.0068	-	-	-	0.0036
+gemm_blocked__l1_32k_l2_512k_l3_4m__O3	0.0025	5.0314e+06	2.3548	0.9933	0.7434	0	1.0419
+gemm_blocked__l1_32k_l2_512k_l3_4m__TimingSimple	0.0100	2.0006e+07	0.5922	0.9958	0.7479	0	0.2621
+gemm_blocked__l1_64k_l2_1m_l3_8m__TimingSimple	0.0099	1.9875e+07	0.5961	0.9982	0.4418	0	0.2638
+gemm_blocked__l1d128k__TimingSimple	0.0099	1.9858e+07	0.5966	0.9985	0.3361	0	0.2640
+gemm_blocked__l1d16k__TimingSimple	0.0100	2.0015e+07	0.5919	0.9957	0.7568	0	0.2619
+gemm_blocked__l1d32k_assoc1__TimingSimple	0.0101	2.0140e+07	0.5883	0.9939	0.8269	0	0.2603
+gemm_blocked__l1d32k_assoc2__TimingSimple	0.0100	1.9990e+07	0.5927	0.9962	0.7278	0	0.2623
+gemm_blocked__l1d64k__TimingSimple	0.0099	1.9875e+07	0.5961	0.9982	0.4418	0	0.2638
+gemm_blocked__l1d8k__TimingSimple	0.0101	2.0151e+07	0.5880	0.9932	0.8415	0	0.2602
+gemm_blocked__l1d_64kib_l2_512k__TimingSimple	0.0098	1.9675e+07	0.6022	0.9982	0.4418	-	0.2665
+gemm_blocked__l3_4m_rpBRRIP__TimingSimple	0.0100	2.0006e+07	0.5922	0.9958	0.7479	0	0.2621
+gemm_blocked__l3_4m_rpFIFO__TimingSimple	0.0100	2.0006e+07	0.5922	0.9958	0.7479	0	0.2621
+gemm_blocked__l3_4m_rpRRIP__TimingSimple	0.0100	2.0006e+07	0.5922	0.9958	0.7479	0	0.2621
+gemm_blocked__l3_4m_rpRandom__TimingSimple	0.0100	2.0006e+07	0.5922	0.9958	0.7479	0	0.2621
+gemm_looporder__l1_32k_l2_512k_l3_4m__TimingSimple	0.0092	1.8487e+07	0.6006	0.9786	0.9550	0	0.2836
+gemm_looporder__l1d_64kib_l2_512k__TimingSimple	0.0086	1.7252e+07	0.6436	0.9984	0.4608	-	0.3039

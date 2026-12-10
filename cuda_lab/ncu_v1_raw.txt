@@ -1,0 +1,54 @@
+==================================================================
+Version   : v1_naive
+Technique : baseline: 1 thread / 1 C element, 16x16 block, global memory only
+Problem   : M=20480 N=2048 K=8192  (FP32)
+FLOPs     : 2*M*N*K = 6.871948e+11
+Mem       : A=640.0 MiB  B=64.0 MiB  C=160.0 MiB
+Generating CPU reference (double accumulation, OpenMP)...
+CPU reference done in 2469.5 ms (not part of GPU timing)
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 2407035 (/home/zhangshuyi/CA_homework/cuda_lab/v1_naive)
+Warmup 2, then timed runs: 5 (cudaEvent)
+---- RESULT v1_naive ----
+mean_ms        : 318.0388
+min_ms         : 313.8836
+max_ms         : 320.8868
+GFLOPS(mean)   : 2160.73
+GFLOPS(min)    : 2189.33
+max_abs_err    : 8.316040e-04
+max_rel_err    : 1.237976e-01
+rel_fro_err    : 1.618900e-06
+frac_bad(>1e-3): 0.000000e+00  (0 elements)
+correctness    : PASS
+---- END v1_naive ----
+
+==PROF== Disconnected from process 2407035
+"ID","Process ID","Process Name","Host Name","Kernel Name","Context","Stream","Block Size","Grid Size","Device","CC","Section Name","Metric Name","Metric Unit","Metric Value","Rule Name","Rule Type","Rule Description","Estimated Speedup Type","Estimated Speedup"
+"0","2407035","v1_naive","127.0.0.1","gemm_naive(const float *, const float *, float *, int, int, int)","1","7","(16, 16, 1)","(128, 1280, 1)","0","8.6","GPU Speed Of Light Throughput","DRAM Frequency","hz","7,593,398,485.38",
+"0","2407035","v1_naive","127.0.0.1","gemm_naive(const float *, const float *, float *, int, int, int)","1","7","(16, 16, 1)","(128, 1280, 1)","0","8.6","GPU Speed Of Light Throughput","SM Frequency","hz","1,638,497,125.70",
+"0","2407035","v1_naive","127.0.0.1","gemm_naive(const float *, const float *, float *, int, int, int)","1","7","(16, 16, 1)","(128, 1280, 1)","0","8.6","GPU Speed Of Light Throughput","Elapsed Cycles","cycle","518,741,517",
+"0","2407035","v1_naive","127.0.0.1","gemm_naive(const float *, const float *, float *, int, int, int)","1","7","(16, 16, 1)","(128, 1280, 1)","0","8.6","GPU Speed Of Light Throughput","Memory Throughput","%","98.82",
+"0","2407035","v1_naive","127.0.0.1","gemm_naive(const float *, const float *, float *, int, int, int)","1","7","(16, 16, 1)","(128, 1280, 1)","0","8.6","GPU Speed Of Light Throughput","DRAM Throughput","%","37.87",
+"0","2407035","v1_naive","127.0.0.1","gemm_naive(const float *, const float *, float *, int, int, int)","1","7","(16, 16, 1)","(128, 1280, 1)","0","8.6","GPU Speed Of Light Throughput","Duration","ns","315,982,112",
+"0","2407035","v1_naive","127.0.0.1","gemm_naive(const float *, const float *, float *, int, int, int)","1","7","(16, 16, 1)","(128, 1280, 1)","0","8.6","GPU Speed Of Light Throughput","L1/TEX Cache Throughput","%","98.86",
+"0","2407035","v1_naive","127.0.0.1","gemm_naive(const float *, const float *, float *, int, int, int)","1","7","(16, 16, 1)","(128, 1280, 1)","0","8.6","GPU Speed Of Light Throughput","L2 Cache Throughput","%","22.93",
+"0","2407035","v1_naive","127.0.0.1","gemm_naive(const float *, const float *, float *, int, int, int)","1","7","(16, 16, 1)","(128, 1280, 1)","0","8.6","GPU Speed Of Light Throughput","SM Active Cycles","cycle","517,296,632.52",
+"0","2407035","v1_naive","127.0.0.1","gemm_naive(const float *, const float *, float *, int, int, int)","1","7","(16, 16, 1)","(128, 1280, 1)","0","8.6","GPU Speed Of Light Throughput","Compute (SM) Throughput","%","98.82",
+"0","2407035","v1_naive","127.0.0.1","gemm_naive(const float *, const float *, float *, int, int, int)","1","7","(16, 16, 1)","(128, 1280, 1)","0","8.6","SpeedOfLight","","","","SOLBottleneck","INF","This workload is utilizing greater than 80.0% of the available compute or memory performance of the device. To further improve performance, work will likely need to be shifted from the most utilized to another unit. Start by analyzing workloads in the Compute Workload Analysis section.","",""
+"0","2407035","v1_naive","127.0.0.1","gemm_naive(const float *, const float *, float *, int, int, int)","1","7","(16, 16, 1)","(128, 1280, 1)","0","8.6","Memory Workload Analysis","Memory Throughput","byte/s","276,076,612,741.93",
+"0","2407035","v1_naive","127.0.0.1","gemm_naive(const float *, const float *, float *, int, int, int)","1","7","(16, 16, 1)","(128, 1280, 1)","0","8.6","Memory Workload Analysis","Mem Busy","%","74.12",
+"0","2407035","v1_naive","127.0.0.1","gemm_naive(const float *, const float *, float *, int, int, int)","1","7","(16, 16, 1)","(128, 1280, 1)","0","8.6","Memory Workload Analysis","Max Bandwidth","%","98.82",
+"0","2407035","v1_naive","127.0.0.1","gemm_naive(const float *, const float *, float *, int, int, int)","1","7","(16, 16, 1)","(128, 1280, 1)","0","8.6","Memory Workload Analysis","L1/TEX Hit Rate","%","87.42",
+"0","2407035","v1_naive","127.0.0.1","gemm_naive(const float *, const float *, float *, int, int, int)","1","7","(16, 16, 1)","(128, 1280, 1)","0","8.6","Memory Workload Analysis","L2 Compression Success Rate","%","0",
+"0","2407035","v1_naive","127.0.0.1","gemm_naive(const float *, const float *, float *, int, int, int)","1","7","(16, 16, 1)","(128, 1280, 1)","0","8.6","Memory Workload Analysis","L2 Compression Ratio","","0",
+"0","2407035","v1_naive","127.0.0.1","gemm_naive(const float *, const float *, float *, int, int, int)","1","7","(16, 16, 1)","(128, 1280, 1)","0","8.6","Memory Workload Analysis","L2 Compression Input Sectors","sector","0",
+"0","2407035","v1_naive","127.0.0.1","gemm_naive(const float *, const float *, float *, int, int, int)","1","7","(16, 16, 1)","(128, 1280, 1)","0","8.6","Memory Workload Analysis","L2 Hit Rate","%","49.53",
+"0","2407035","v1_naive","127.0.0.1","gemm_naive(const float *, const float *, float *, int, int, int)","1","7","(16, 16, 1)","(128, 1280, 1)","0","8.6","Memory Workload Analysis","Mem Pipes Busy","%","98.82",
+"0","2407035","v1_naive","127.0.0.1","gemm_naive(const float *, const float *, float *, int, int, int)","1","7","(16, 16, 1)","(128, 1280, 1)","0","8.6","Occupancy","Block Limit SM","block","16",
+"0","2407035","v1_naive","127.0.0.1","gemm_naive(const float *, const float *, float *, int, int, int)","1","7","(16, 16, 1)","(128, 1280, 1)","0","8.6","Occupancy","Block Limit Registers","block","6",
+"0","2407035","v1_naive","127.0.0.1","gemm_naive(const float *, const float *, float *, int, int, int)","1","7","(16, 16, 1)","(128, 1280, 1)","0","8.6","Occupancy","Block Limit Shared Mem","block","8",
+"0","2407035","v1_naive","127.0.0.1","gemm_naive(const float *, const float *, float *, int, int, int)","1","7","(16, 16, 1)","(128, 1280, 1)","0","8.6","Occupancy","Block Limit Warps","block","6",
+"0","2407035","v1_naive","127.0.0.1","gemm_naive(const float *, const float *, float *, int, int, int)","1","7","(16, 16, 1)","(128, 1280, 1)","0","8.6","Occupancy","Theoretical Active Warps per SM","warp","48",
+"0","2407035","v1_naive","127.0.0.1","gemm_naive(const float *, const float *, float *, int, int, int)","1","7","(16, 16, 1)","(128, 1280, 1)","0","8.6","Occupancy","Theoretical Occupancy","%","100",
+"0","2407035","v1_naive","127.0.0.1","gemm_naive(const float *, const float *, float *, int, int, int)","1","7","(16, 16, 1)","(128, 1280, 1)","0","8.6","Occupancy","Achieved Occupancy","%","99.87",
+"0","2407035","v1_naive","127.0.0.1","gemm_naive(const float *, const float *, float *, int, int, int)","1","7","(16, 16, 1)","(128, 1280, 1)","0","8.6","Occupancy","Achieved Active Warps Per SM","warp","47.94",

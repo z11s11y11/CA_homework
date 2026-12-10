@@ -1,0 +1,26 @@
+[profile] /usr/local/cuda/bin/ncu --target-processes all --kernel-name-base demangled --launch-skip 1 --launch-count 1 --section SpeedOfLight --section Occupancy --section LaunchStats --print-summary per-kernel -k regex:conv2d_naive build/conv_baseline 8 64 64 64 64 3 3 1 1 --repeat 2
+[profile] raw log: results/ncu_conv2d_baseline/ncu_raw.txt
+--------------------------------------------------------------------
+    Section: GPU Speed Of Light Throughput
+    Memory Throughput                 %        66.30        66.30        66.30
+    DRAM Throughput                   %         1.17         1.17         1.17
+    Duration                         ms         1.91         1.91         1.91
+    L1/TEX Cache Throughput           %        66.92        66.92        66.92
+    L2 Cache Throughput               %        18.94        18.94        18.94
+    Compute (SM) Throughput           %        77.94        77.94        77.94
+    Section: Launch Statistics
+    Block Size                                             256.00       256.00       256.00
+    Grid Size                                            8,192.00     8,192.00     8,192.00
+    Registers Per Thread             register/thread        39.00        39.00        39.00
+    Threads                                   thread 2,097,152.00 2,097,152.00 2,097,152.00
+    Waves Per SM                                            16.25        16.25        16.25
+    Section: Occupancy
+    Block Limit SM                        block   16.00   16.00   16.00
+    Block Limit Registers                 block    6.00    6.00    6.00
+    Block Limit Shared Mem                block    8.00    8.00    8.00
+    Block Limit Warps                     block    6.00    6.00    6.00
+    Theoretical Occupancy                     %  100.00  100.00  100.00
+    Achieved Occupancy                        %   96.87   96.87   96.87
+    Achieved Active Warps Per SM           warp   46.50   46.50   46.50
+--------------------------------------------------------------------
+summary: duration=1.91, compute_sm_pct=77.94, memory_pct=66.30, dram_pct=1.17, achieved_occupancy_pct=96.87, theoretical_occupancy_pct=100.00

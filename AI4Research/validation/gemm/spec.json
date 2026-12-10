@@ -1,0 +1,13 @@
+{
+  "operator": "gemm",
+  "expression": "C = A x B",
+  "dtype": "float32",
+  "layout": "A[M,K] row-major, B[K,N] row-major, C[M,N] row-major",
+  "shape": {"M": 4096, "N": 4096, "K": 4096},
+  "semantics": "C[i,j] = sum_k A[i,k]*B[k,j]",
+  "flops": 137438953472,
+  "ideal_bytes": 201326592,
+  "reference": "ref/gemm_ref.cpp (CPU, double accumulate, float output)",
+  "tolerance": {"atol": 0.01, "rtol": 0.001},
+  "machine": {"gpu": "NVIDIA RTX A6000", "arch": "sm_86", "fp32_tflops": 38.7, "bw_gbs": 768}
+}

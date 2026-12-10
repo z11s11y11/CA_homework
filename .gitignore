@@ -1,0 +1,31 @@
+# ---- 编译产物与临时文件（不提交） ----
+
+# gem5_lab：x86 静态可执行文件与 gem5 输出（results/ 下的 stats.txt 会提交，见下）
+gem5_lab/bin/
+gem5_lab/results/*/config.ini
+gem5_lab/results/*/config.json
+gem5_lab/results/*/citations.bib
+gem5_lab/results/*.dot
+gem5_lab/results/*.pdf
+
+# cuda_lab：nvcc 产出的可执行文件（名字固定，无扩展名）
+cuda_lab/cpu_gemm
+cuda_lab/v1_naive
+cuda_lab/v2_shared
+cuda_lab/v3_blocktile
+cuda_lab/v4_prefetch
+cuda_lab/ncu_tmp/
+cuda_lab/*.ncu-rep
+
+# AI4Research：编译产物、二进制输入输出、ncu 临时目录
+AI4Research/validation/*/build/
+AI4Research/.scratch/
+*.ncu-rep
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# 系统
+.DS_Store

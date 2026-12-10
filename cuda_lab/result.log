@@ -1,0 +1,147 @@
+###############################################################
+# CUDA GEMM Lab -- all versions
+# date        : 2026-12-10 07:23:59 UTC
+# host        : ais1-G5500-V6
+# GPU         : NVIDIA RTX A6000
+# CUDA        : Cuda compilation tools, release 12.8, V12.8.61
+# gcc         : gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+# Problem     : M=20480 N=2048 K=8192 FP32
+# nvcc flags  : nvcc -O3 -arch=sm_86 -std=c++17 -Xcompiler "-O3 -march=native -fopenmp"
+# timing      : cudaEvent, 2 warmup + 5 runs, mean & min reported
+###############################################################
+
+=== [build] ===
++ nvcc -O3 -arch=sm_86 -std=c++17 -Xcompiler '-O3 -march=native -fopenmp' v1_naive.cu -o v1_naive
++ nvcc -O3 -arch=sm_86 -std=c++17 -Xcompiler '-O3 -march=native -fopenmp' v2_shared.cu -o v2_shared
++ nvcc -O3 -arch=sm_86 -std=c++17 -Xcompiler '-O3 -march=native -fopenmp' v3_blocktile.cu -o v3_blocktile
++ nvcc -O3 -arch=sm_86 -std=c++17 -Xcompiler '-O3 -march=native -fopenmp' v4_prefetch.cu -o v4_prefetch
++ nvcc -O3 -arch=sm_86 -std=c++17 -Xcompiler '-O3 -march=native -fopenmp' cpu_gemm.cpp -o cpu_gemm
++ set +x
+=== [build done] ===
+
+=== [run] cpu_gemm ===
+==================================================================
+CPU GEMM baseline
+Problem   : M=20480 N=2048 K=8192 (FP32)
+FLOPs     : 6.871948e+11
+OpenMP    : 112 threads
+Compiler  : g++ -O3 -march=native -fopenmp
+---- RESULT cpu_naive_ijk ----
+time_ms        : 53306.85
+GFLOPS         : 12.8913
+---- RESULT cpu_opt_ikj ----
+time_ms        : 2339.59
+GFLOPS         : 293.7248
+Generating double-precision reference for CPU accuracy check...
+---- RESULT cpu_accuracy ----
+max_abs_err    : 8.316040e-04
+max_rel_err    : 1.237976e-01
+rel_fro_err    : 1.618900e-06
+---- END ----
+
+=== [run] v1_naive ===
+==================================================================
+Version   : v1_naive
+Technique : baseline: 1 thread / 1 C element, 16x16 block, global memory only
+Problem   : M=20480 N=2048 K=8192  (FP32)
+FLOPs     : 2*M*N*K = 6.871948e+11
+Mem       : A=640.0 MiB  B=64.0 MiB  C=160.0 MiB
+Generating CPU reference (double accumulation, OpenMP)...
+CPU reference done in 2648.0 ms (not part of GPU timing)
+Warmup 2, then timed runs: 5 (cudaEvent)
+---- RESULT v1_naive ----
+mean_ms        : 320.3631
+min_ms         : 318.3903
+max_ms         : 321.9620
+GFLOPS(mean)   : 2145.05
+GFLOPS(min)    : 2158.34
+max_abs_err    : 8.316040e-04
+max_rel_err    : 1.237976e-01
+rel_fro_err    : 1.618900e-06
+frac_bad(>1e-3): 0.000000e+00  (0 elements)
+correctness    : PASS
+---- END v1_naive ----
+
+=== [run] v2_shared ===
+==================================================================
+Version   : v2_shared
+Technique : shared-memory tiling, BM=BN=32 BK=16, 1 thread / 1 C element
+Problem   : M=20480 N=2048 K=8192  (FP32)
+FLOPs     : 2*M*N*K = 6.871948e+11
+Mem       : A=640.0 MiB  B=64.0 MiB  C=160.0 MiB
+Generating CPU reference (double accumulation, OpenMP)...
+CPU reference done in 2563.9 ms (not part of GPU timing)
+Warmup 2, then timed runs: 5 (cudaEvent)
+---- RESULT v2_shared ----
+mean_ms        : 290.0777
+min_ms         : 289.8196
+max_ms         : 290.9420
+GFLOPS(mean)   : 2369.00
+GFLOPS(min)    : 2371.11
+max_abs_err    : 8.316040e-04
+max_rel_err    : 1.237976e-01
+rel_fro_err    : 1.618900e-06
+frac_bad(>1e-3): 0.000000e+00  (0 elements)
+correctness    : PASS
+---- END v2_shared ----
+
+=== [run] v3_blocktile ===
+==================================================================
+Version   : v3_blocktile
+Technique : v2 + register blocking: block tile 128x128, 8x8 per thread, 256 threads
+Problem   : M=20480 N=2048 K=8192  (FP32)
+FLOPs     : 2*M*N*K = 6.871948e+11
+Mem       : A=640.0 MiB  B=64.0 MiB  C=160.0 MiB
+Generating CPU reference (double accumulation, OpenMP)...
+CPU reference done in 2787.9 ms (not part of GPU timing)
+Warmup 2, then timed runs: 5 (cudaEvent)
+---- RESULT v3_blocktile ----
+mean_ms        : 43.6716
+min_ms         : 43.2169
+max_ms         : 44.0279
+GFLOPS(mean)   : 15735.52
+GFLOPS(min)    : 15901.07
+max_abs_err    : 8.316040e-04
+max_rel_err    : 1.237976e-01
+rel_fro_err    : 1.618900e-06
+frac_bad(>1e-3): 0.000000e+00  (0 elements)
+correctness    : PASS
+---- END v3_blocktile ----
+
+=== [run] v4_prefetch ===
+==================================================================
+Version   : v4_prefetch
+Technique : v3 + float4 vectorized loads + double-buffered shared-memory prefetch (software pipeline)
+Problem   : M=20480 N=2048 K=8192  (FP32)
+FLOPs     : 2*M*N*K = 6.871948e+11
+Mem       : A=640.0 MiB  B=64.0 MiB  C=160.0 MiB
+Generating CPU reference (double accumulation, OpenMP)...
+CPU reference done in 2721.0 ms (not part of GPU timing)
+Warmup 2, then timed runs: 5 (cudaEvent)
+---- RESULT v4_prefetch ----
+mean_ms        : 39.0107
+min_ms         : 38.8065
+max_ms         : 39.3144
+GFLOPS(mean)   : 17615.54
+GFLOPS(min)    : 17708.23
+max_abs_err    : 8.316040e-04
+max_rel_err    : 1.237976e-01
+rel_fro_err    : 1.618900e-06
+frac_bad(>1e-3): 0.000000e+00  (0 elements)
+correctness    : PASS
+---- END v4_prefetch ----
+
+###############################################################
+# SUMMARY (auto-generated from the measured numbers above)
+###############################################################
+| 版本 | 优化手段 | 耗时 mean (ms) | 耗时 min (ms) | GFLOPS (mean) | 相对 v1 加速比 | 占 A6000 FP32 峰值 | 相对误差 (Frobenius) |
+|---|---|---|---|---|---|---|---|
+| v1_naive | v1 全局内存直访 (baseline) | 320.36 | 318.39 | 2145.1 | 1.00x | 5.54% | 1.62e-06 |
+| v2_shared | v2 + 共享内存分块 | 290.08 | 289.82 | 2369.0 | 1.10x | 6.12% | 1.62e-06 |
+| v3_blocktile | v3 + 寄存器分块/线程 tile | 43.67 | 43.22 | 15735.5 | 7.34x | 40.66% | 1.62e-06 |
+| v4_prefetch | v4 + float4 + 双缓冲预取 | 39.01 | 38.81 | 17615.5 | 8.21x | 45.52% | 1.62e-06 |
+
+CPU naive (i-j-k, OpenMP): 53306.85 ms, 12.89 GFLOPS
+  GPU v1 相对 CPU naive 加速比: 166.4x
+  GPU v4 相对 CPU naive 加速比: 1366.5x
+CPU opt (i-k-j, OpenMP): 2339.59 ms, 293.72 GFLOPS

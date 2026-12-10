@@ -1,0 +1,18 @@
+{
+  "label": "gemm_baseline_naive",
+  "ref": "build/C_ref.bin",
+  "test": "build/C_baseline_naive.bin",
+  "dtype": "float32",
+  "shape": "4096,4096",
+  "numel": 16777216,
+  "atol": 0.01,
+  "rtol": 0.001,
+  "max_abs_error": 0.00037384033203125,
+  "max_rel_error": 16.757605661658413,
+  "rmse": 2.4454021912785127e-05,
+  "mean_abs_error": 1.7150954475993864e-05,
+  "violations": 0,
+  "max_tolerance_ratio": 0.01733000826552739,
+  "pass": true,
+  "worst_examples": []
+}

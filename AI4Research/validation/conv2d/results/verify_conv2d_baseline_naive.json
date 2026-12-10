@@ -1,0 +1,18 @@
+{
+  "label": "conv2d_baseline_naive",
+  "ref": "build/Y_ref.bin",
+  "test": "build/Y_baseline_naive.bin",
+  "dtype": "float32",
+  "shape": "8,64,64,64",
+  "numel": 2097152,
+  "atol": 0.01,
+  "rtol": 0.001,
+  "max_abs_error": 3.62396240234375e-05,
+  "max_rel_error": 0.1463944973141164,
+  "rmse": 3.387093767491254e-06,
+  "mean_abs_error": 2.3613731550027606e-06,
+  "violations": 0,
+  "max_tolerance_ratio": 0.001658949347826911,
+  "pass": true,
+  "worst_examples": []
+}

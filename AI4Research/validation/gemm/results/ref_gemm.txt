@@ -1,0 +1,1 @@
+ref_time_s=0.6312 ref_gflops=217.74 checksum=-0.002919 out=build/C_ref.bin elements=16777216
