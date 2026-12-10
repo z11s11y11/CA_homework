@@ -38,7 +38,7 @@ RTX A6000（SM 8.6，84 SM）上做系统的 tile / stage / swizzle 参数扫描
 ## 复现
 
 ```bash
-cd /home/zhangshuyi/CA_homework/FP16_GEMM_TensorCore/cutlass_scan
+cd /data/data_zsy/CA_homework/FP16_GEMM_TensorCore/cutlass_scan
 python3 gen_configs.py > configs.tsv     # 重新生成扫描矩阵
 JOBS=24 REPEATS=3 ./scan.sh all          # 并行编译 -> 串行运行 -> 汇总
 ```

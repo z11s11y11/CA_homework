@@ -46,7 +46,7 @@
 ### 3.1 交付物与职责
 
 ```
-/home/zhangshuyi/CA_homework/AI4Research/
+/data/data_zsy/CA_homework/AI4Research/
 ├── README.md                     # 使用说明 / 复现步骤
 ├── skill/
 │   ├── SKILL.md                  # 可移植 Agent Skill：方法论 + 决策规则
@@ -365,7 +365,7 @@ v2 的误差略小是编译器对累加顺序重排所致，属于正常 FP32 �
 ssh server.le2mon.top
 export PATH=/usr/local/cuda/bin:$PATH
 export CUDA_VISIBLE_DEVICES=1
-cd /home/zhangshuyi/CA_homework/AI4Research
+cd /data/data_zsy/CA_homework/AI4Research
 
 # 1) 一键复现两个算子（参考实现 -> roofline -> 编译 -> benchmark
 #    -> 正确性 -> 带实测时间的 roofline -> ncu）

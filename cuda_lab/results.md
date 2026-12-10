@@ -194,7 +194,7 @@ DRAM 流量仅约 3.0 GB（理论最小值 0.9 GB 的 3.4 倍），**访存已�
 
 ```bash
 ssh server.le2mon.top
-cd /home/zhangshuyi/CA_homework/cuda_lab
+cd /data/data_zsy/CA_homework/cuda_lab
 ./run_all.sh                 # 编译 + 运行全部版本，结果写入 result.log（约 6 分钟，其中 CPU 朴素版约 53 s）
 # 单独运行某一版本（可自定义规模，需满足 M%128==0, N%128==0, K%16==0）
 ./v4_prefetch -m 20480 -n 2048 -k 8192

@@ -4,6 +4,17 @@
 
 **实验报告：[`实验报告.md`](./实验报告.md)**（GEM5 / CUDA / AI for Research 三部分，含全部实测数据）。
 
+## 服务器上的位置
+
+本仓库在服务器上的路径为 **`/data/data_zsy/CA_homework`**（原 `/home/zhangshuyi/CA_homework` 已迁移），
+目录及全部文件已对其他用户开放读写（`chmod -R a+rwX`，并设置了目录的默认 ACL，新建文件同样可读写）。
+
+> 其他用户在该目录执行 git 命令时，若报 `detected dubious ownership`，执行一次即可：
+> `git config --global --add safe.directory /data/data_zsy/CA_homework`
+
+复现命令中的绝对路径已按新位置更新；历史运行日志（gem5 的 `config.ini`、ncu 原始输出等）
+保留当时的原始路径，未做改写。
+
 ## 目录
 
 | 目录 / 文件 | 内容 |

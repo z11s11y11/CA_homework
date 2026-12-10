@@ -152,7 +152,7 @@ bash skill/scripts/profile.sh --exe validation/gemm/build/gemm_v5_async \
 ssh server.le2mon.top
 export PATH=/usr/local/cuda/bin:$PATH
 export CUDA_VISIBLE_DEVICES=1
-cd /home/zhangshuyi/CA_homework/AI4Research
+cd /data/data_zsy/CA_homework/AI4Research
 
 # 一键复现两个算子：CPU 参考 -> roofline -> 编译 -> benchmark ->
 # 每个版本的正确性 -> 带实测时间的 roofline -> ncu

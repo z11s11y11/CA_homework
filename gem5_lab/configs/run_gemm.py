@@ -1,7 +1,7 @@
 """gem5 x86 SE 模式配置脚本：单核 + 可配置 cache 层次 + 可配置替换策略。
 
 本脚本由 gem5 自带的 configs/learning_gem5/part1/two_level.py 改写而来，
-`/home/zhangshuyi/CA_homework/gem5_lab` 下使用。主要扩展：
+`/data/data_zsy/CA_homework/gem5_lab` 下使用。主要扩展：
 
   * L1 I/D、L2、L3 的容量 / 相联度 / 各段延迟都可以从命令行覆盖；
        --l1i_size --l1d_size --l2_size --l3_size

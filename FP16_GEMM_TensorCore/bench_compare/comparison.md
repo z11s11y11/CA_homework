@@ -15,7 +15,7 @@
 复现：
 
 ```bash
-cd /home/zhangshuyi/CA_homework/FP16_GEMM_TensorCore/bench_compare
+cd /data/data_zsy/CA_homework/FP16_GEMM_TensorCore/bench_compare
 ./run_compare.sh              # 默认 8064 10752 8192 + 20480 2048 8192, 3 轮
 python3 make_report.py        # 由 comparison.csv 重新生成下面的表
 ```
