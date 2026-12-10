@@ -1,0 +1,3 @@
+FP16_GEMM_TensorCore.cu:63:2: error: #error "CFG_SWIZZLE must be in [0,6]"
+   63 | #error "CFG_SWIZZLE must be in [0,6]"
+      |  ^~~~~

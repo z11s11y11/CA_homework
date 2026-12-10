@@ -1,0 +1,29 @@
+==PROF== Connected to process 2734800 (/home/zhangshuyi/CA_homework/FP16_GEMM_TensorCore/cutlass_scan/bin/c016)
+==PROF== Profiling "Kernel" - 0 (1/1): 0%....50%....100% - 3 passes
+Validation: PASS (128 samples, max abs error 0.0323873)
+GPU: NVIDIA RTX A6000
+Kernel: CUTLASS scan tb256x128x32 warp64x64x32 stages3 swizzle0 FP16 accumulation
+Shape: 8064 x 10752 x 8192
+Time: 998.891 ms
+Performance: 1.422 TFLOPS
+==PROF== Disconnected from process 2734800
+[2734800] c016@127.0.0.1
+  void Kernel<Gemm<MmaMultistage<GemmShape<256, 128, 32>, PredicatedTileAccessIterator<MatrixShape<256, 32>, half_t, RowMajor, 1, PitchLinearWarpRakedThreadMap<PitchLinearShape<32, 256>, 256, PitchLinearShape<4, 8>, 8>, Array<half_t, 8, 0>, 0, NoPermute>, RegularTileAccessIterator<MatrixShape<256, 32>, half_t, RowMajorTensorOpMultiplicandCrosswise<16, 32>, 0, PitchLinearWarpRakedThreadMap<PitchLinearShape<32, 256>, 256, PitchLinearShape<4, 8>, 8>, 16>, 1, PredicatedTileAccessIterator<MatrixShape<32, 128>, half_t, RowMajor, 0, PitchLinearWarpRakedThreadMap<PitchLinearShape<128, 32>, 256, PitchLinearShape<8, 4>, 8>, Array<half_t, 8, 0>, 0, NoPermute>, RegularTileAccessIterator<MatrixShape<32, 128>, half_t, RowMajorTensorOpMultiplicandCongruous<16, 64>, 0, PitchLinearWarpRakedThreadMap<PitchLinearShape<128, 32>, 256, PitchLinearShape<8, 4>, 8>, 16>, 1, half_t, RowMajor, MmaPolicy<MmaTensorOp<GemmShape<64, 64, 32>, half_t, RowMajorTensorOpMultiplicandCrosswise<16, 32>, half_t, RowMajorTensorOpMultiplicandCongruous<16, 64>, half_t, RowMajor, MmaTensorOpPolicy<Mma<GemmShape<16, 8, 16>, 32, half_t, RowMajor, half_t, ColumnMajor, half_t, RowMajor, OpMultiplyAdd>, MatrixShape<1, 1>>, 1, 0, bool>, MatrixShape<0, 0>, MatrixShape<0, 0>, 1>, 3, 0, bool>, Epilogue<GemmShape<256, 128, 32>, MmaTensorOp<GemmShape<64, 64, 32>, half_t, RowMajorTensorOpMultiplicandCrosswise<16, 32>, half_t, RowMajorTensorOpMultiplicandCongruous<16, 64>, half_t, RowMajor, MmaTensorOpPolicy<Mma<GemmShape<16, 8, 16>, 32, half_t, RowMajor, half_t, ColumnMajor, half_t, RowMajor, OpMultiplyAdd>, MatrixShape<1, 1>>, 1, 0, bool>, 1, PredicatedTileIterator<OutputTileOptimalThreadMap<OutputTileShape<128, 8, 4, 1, 1>, OutputTileShape<1, 8, 1, 1, 8>, 256, 8, 16>, half_t, 0, NoPermute, 0>, FragmentIteratorTensorOp<GemmShape<64, 64, 32>, GemmShape<16, 8, 16>, half_t, Array<half_t, 4, 0>, RowMajor>, TileIteratorTensorOp<GemmShape<64, 64, 32>, GemmShape<16, 8, 16>, half_t, RowMajor>, SharedLoadIterator<OutputTileOptimalThreadMap<OutputTileShape<128, 8, 4, 1, 1>, OutputTileShape<1, 8, 1, 1, 8>, 256, 8, 16>::CompactedThreadMap, half_t, 16>, LinearCombination<half_t, 8, half_t, half_t, 0, 2, half_t>, MatrixShape<0, 16>, 1, 1>, GemmIdentityThreadblockSwizzle<1>, 0>>(Params) (32, 84, 1)x(256, 1, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Command line profiler metrics
+    --------------------------------------------------------------- --------------- ------------
+    Metric Name                                                         Metric Unit Metric Value
+    --------------------------------------------------------------- --------------- ------------
+    dram__bytes.sum                                                           Gbyte         6.81
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum                                   0
+    launch__occupancy_limit_registers                                         block            1
+    launch__occupancy_limit_shared_mem                                        block            1
+    launch__registers_per_thread                                    register/thread          158
+    lts__t_sector_hit_rate.pct                                                    %        79.66
+    sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_active                %        94.63
+    sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed               %        94.49
+    sm__warps_active.avg.pct_of_peak_sustained_active                             %        16.66
+    smsp__warp_issue_stalled_barrier_per_warp_active.pct                          %         2.77
+    smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct               %        67.66
+    smsp__warp_issue_stalled_wait_per_warp_active.pct                             %        17.29
+    --------------------------------------------------------------- --------------- ------------
+

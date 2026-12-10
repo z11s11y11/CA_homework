@@ -1,0 +1,103 @@
+GPU: NVIDIA RTX A6000 (SM 8.6, 84 SMs)
+Protocol: 3 alternating rounds per shape, warmup 5, iters 20, order reversed on even rounds
+
+=== Shape 8064 x 10752 x 8192 ===
+Round 1
+    validation: PASS (128 samples, max abs error 0.0323873)
+  v8 192x192: 11.717 ms, 121.24 TFLOPS [PASS]
+    validation: PASS (128 samples, max abs error 0.03)
+  v9 192x192: 11.517 ms, 123.34 TFLOPS [PASS]
+    validation: PASS (128 samples, max abs error 0.03)
+  v9wide 128x256: 14.119 ms, 100.62 TFLOPS [PASS]
+    validation: PASS (128 samples, max abs error 0.03)
+  v6 128x192: 12.836 ms, 110.67 TFLOPS [PASS]
+    validation: PASS (128 samples, max abs error 0.03)
+  cutlass_best 128x256: 11.092 ms, 128.07 TFLOPS [PASS]
+    validation: PASS (128 samples, max abs error 0.03)
+  cutlass_default 256x128: 13.331 ms, 106.56 TFLOPS [PASS]
+    validation: PASS (128 samples, max abs error 0.03)
+  cublas: 11.112 ms, 127.84 TFLOPS [PASS]
+Round 2
+    validation: PASS (128 samples, max abs error 0.03)
+  cublas: 11.274 ms, 126.00 TFLOPS [PASS]
+    validation: PASS (128 samples, max abs error 0.03)
+  cutlass_default 256x128: 12.617 ms, 112.59 TFLOPS [PASS]
+    validation: PASS (128 samples, max abs error 0.03)
+  cutlass_best 128x256: 11.120 ms, 127.75 TFLOPS [PASS]
+    validation: PASS (128 samples, max abs error 0.03)
+  v6 128x192: 12.859 ms, 110.47 TFLOPS [PASS]
+    validation: PASS (128 samples, max abs error 0.03)
+  v9wide 128x256: 14.230 ms, 99.83 TFLOPS [PASS]
+    validation: PASS (128 samples, max abs error 0.03)
+  v9 192x192: 11.584 ms, 122.63 TFLOPS [PASS]
+    validation: PASS (128 samples, max abs error 0.03)
+  v8 192x192: 11.739 ms, 121.01 TFLOPS [PASS]
+Round 3
+    validation: PASS (128 samples, max abs error 0.03)
+  v8 192x192: 11.777 ms, 120.62 TFLOPS [PASS]
+    validation: PASS (128 samples, max abs error 0.03)
+  v9 192x192: 11.634 ms, 122.11 TFLOPS [PASS]
+    validation: PASS (128 samples, max abs error 0.03)
+  v9wide 128x256: 14.229 ms, 99.84 TFLOPS [PASS]
+    validation: PASS (128 samples, max abs error 0.03)
+  v6 128x192: 12.998 ms, 109.29 TFLOPS [PASS]
+    validation: PASS (128 samples, max abs error 0.03)
+  cutlass_best 128x256: 11.115 ms, 127.80 TFLOPS [PASS]
+    validation: PASS (128 samples, max abs error 0.03)
+  cutlass_default 256x128: 12.819 ms, 110.82 TFLOPS [PASS]
+    validation: PASS (128 samples, max abs error 0.03)
+  cublas: 11.222 ms, 126.58 TFLOPS [PASS]
+
+Summary for 8064x10752x8192 (3 rounds, warmup 5, iters 20)
+implementation                 mean TF    max TF    min TF     mean ms      min ms
+v8 192x192                      120.96    121.24    120.62       11.74       11.72
+v9 192x192                      122.70    123.34    122.11       11.58       11.52
+v9wide 128x256                  100.09    100.62     99.83       14.19       14.12
+v6 128x192                      110.14    110.67    109.29       12.90       12.84
+cutlass_best 128x256            127.88    128.07    127.75       11.11       11.09
+cutlass_default 256x128         109.99    112.59    106.56       12.92       12.62
+cublas                          126.81    127.84    126.00       11.20       11.11
+
+=== Shape 20480 x 2048 x 8192 ===
+Round 1
+  v8 192x192: UNSUPPORTED for this shape
+  v9 192x192: UNSUPPORTED for this shape
+    validation: PASS (128 samples, max abs error 0.05)
+  v9wide 128x256: 6.928 ms, 99.19 TFLOPS [PASS]
+  v6 128x192: UNSUPPORTED for this shape
+    validation: PASS (128 samples, max abs error 0.05)
+  cutlass_best 128x256: 5.356 ms, 128.30 TFLOPS [PASS]
+    validation: PASS (128 samples, max abs error 0.05)
+  cutlass_default 256x128: 8.186 ms, 83.95 TFLOPS [PASS]
+    validation: PASS (128 samples, max abs error 0.03)
+  cublas: 5.415 ms, 126.89 TFLOPS [PASS]
+Round 2
+    validation: PASS (128 samples, max abs error 0.03)
+  cublas: 5.439 ms, 126.34 TFLOPS [PASS]
+    validation: PASS (128 samples, max abs error 0.05)
+  cutlass_default 256x128: 8.177 ms, 84.04 TFLOPS [PASS]
+    validation: PASS (128 samples, max abs error 0.05)
+  cutlass_best 128x256: 5.375 ms, 127.84 TFLOPS [PASS]
+    validation: PASS (128 samples, max abs error 0.05)
+  v9wide 128x256: 6.965 ms, 98.66 TFLOPS [PASS]
+Round 3
+    validation: PASS (128 samples, max abs error 0.05)
+  v9wide 128x256: 7.031 ms, 97.74 TFLOPS [PASS]
+    validation: PASS (128 samples, max abs error 0.05)
+  cutlass_best 128x256: 5.417 ms, 126.87 TFLOPS [PASS]
+    validation: PASS (128 samples, max abs error 0.05)
+  cutlass_default 256x128: 8.178 ms, 84.02 TFLOPS [PASS]
+    validation: PASS (128 samples, max abs error 0.03)
+  cublas: 5.412 ms, 126.98 TFLOPS [PASS]
+
+Summary for 20480x2048x8192 (3 rounds, warmup 5, iters 20)
+implementation                 mean TF    max TF    min TF     mean ms      min ms
+v8 192x192                     unsupported
+v9 192x192                     unsupported
+v9wide 128x256                   98.53     99.19     97.74        6.97        6.93
+v6 128x192                     unsupported
+cutlass_best 128x256            127.67    128.30    126.87        5.38        5.36
+cutlass_default 256x128          84.01     84.04     83.95        8.18        8.18
+cublas                          126.74    126.98    126.34        5.42        5.41
+
+CSV written to comparison.csv

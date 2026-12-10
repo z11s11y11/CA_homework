@@ -29,3 +29,9 @@ __pycache__/
 
 # 系统
 .DS_Store
+
+# FP16 Tensor Core：编译产物与 ncu 报告
+FP16_GEMM_TensorCore/*/bin/
+FP16_GEMM_TensorCore/*/*_test
+FP16_GEMM_TensorCore/*/*_profile_once
+FP16_GEMM_TensorCore/**/*.ncu-rep

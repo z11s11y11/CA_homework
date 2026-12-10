@@ -1,0 +1,29 @@
+==PROF== Connected to process 2734598 (/home/zhangshuyi/CA_homework/FP16_GEMM_TensorCore/v9/FP16_GEMM_TensorCore_test)
+==PROF== Profiling "fp16_gemm_v9_kernel" - 0 (1/1): 0%....50%....100% - 3 passes
+Validation: PASS (128 samples, max abs error 0.0323873)
+GPU: NVIDIA RTX A6000
+Kernel: v9 192x192x16 warps 2x2 stages 4 raster 6/1 minb2 (FP16 accumulation)
+Shape: 8064 x 10752 x 8192
+Time: 1016.461 ms
+Performance: 1.398 TFLOPS
+==PROF== Disconnected from process 2734598
+[2734598] FP16_GEMM_TensorCore_test@127.0.0.1
+  <unnamed>::fp16_gemm_v9_kernel(const __half *, const __half *, __half *, int, int, int) (336, 7, 1)x(128, 1, 1), Context 1, Stream 7, Device 0, CC 8.6
+    Section: Command line profiler metrics
+    --------------------------------------------------------------- --------------- ------------
+    Metric Name                                                         Metric Unit Metric Value
+    --------------------------------------------------------------- --------------- ------------
+    dram__bytes.sum                                                           Gbyte         1.79
+    l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum                              25,927
+    launch__occupancy_limit_registers                                         block            2
+    launch__occupancy_limit_shared_mem                                        block            2
+    launch__registers_per_thread                                    register/thread          228
+    lts__t_sector_hit_rate.pct                                                    %        89.30
+    sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_active                %        93.97
+    sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed               %        93.53
+    sm__warps_active.avg.pct_of_peak_sustained_active                             %        16.63
+    smsp__warp_issue_stalled_barrier_per_warp_active.pct                          %         8.88
+    smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct               %        37.77
+    smsp__warp_issue_stalled_wait_per_warp_active.pct                             %        32.12
+    --------------------------------------------------------------- --------------- ------------
+

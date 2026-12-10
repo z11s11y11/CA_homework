@@ -1,0 +1,106 @@
+c013 compile_status=0
+c014 compile_status=0
+c021 compile_status=0
+c020 compile_status=0
+c007 compile_status=0
+c015 compile_status=0
+c009 compile_status=0
+c019 compile_status=0
+c024 compile_status=0
+c011 compile_status=0
+c016 compile_status=0
+c006 compile_status=0
+c023 compile_status=0
+c008 compile_status=0
+c017 compile_status=0
+c005 compile_status=0
+c012 compile_status=0
+c003 compile_status=0
+c004 compile_status=0
+c018 compile_status=0
+c002 compile_status=0
+c010 compile_status=0
+c022 compile_status=0
+c001 compile_status=0
+c037 compile_status=2
+c038 compile_status=2
+c027 compile_status=0
+c029 compile_status=0
+c028 compile_status=0
+c025 compile_status=0
+c033 compile_status=0
+c034 compile_status=0
+c035 compile_status=0
+c026 compile_status=0
+c042 compile_status=0
+c036 compile_status=0
+c031 compile_status=0
+c043 compile_status=0
+c030 compile_status=0
+c040 compile_status=0
+c041 compile_status=0
+c045 compile_status=0
+c048 compile_status=0
+c044 compile_status=0
+c032 compile_status=0
+c039 compile_status=0
+c046 compile_status=0
+c047 compile_status=0
+c049 compile_status=0
+c050 compile_status=0
+c051 compile_status=0
+c053 compile_status=0
+c055 compile_status=0
+c054 compile_status=0
+c052 compile_status=0
+c056 compile_status=0
+c061 compile_status=0
+c065 compile_status=0
+c059 compile_status=0
+c058 compile_status=0
+c057 compile_status=0
+c060 compile_status=0
+c063 compile_status=0
+c068 compile_status=0
+c067 compile_status=0
+c069 compile_status=0
+c062 compile_status=0
+c066 compile_status=0
+c064 compile_status=0
+c071 compile_status=0
+c070 compile_status=0
+c072 compile_status=0
+c073 compile_status=0
+c074 compile_status=0
+c087 compile_status=2
+c088 compile_status=2
+c075 compile_status=0
+c076 compile_status=0
+c077 compile_status=0
+c081 compile_status=0
+c079 compile_status=0
+c084 compile_status=0
+c083 compile_status=0
+c082 compile_status=0
+c080 compile_status=0
+c085 compile_status=0
+c078 compile_status=0
+c086 compile_status=0
+c090 compile_status=0
+c089 compile_status=0
+c091 compile_status=0
+c092 compile_status=0
+c093 compile_status=0
+c095 compile_status=0
+c094 compile_status=0
+configs: 95  ok: 73  failed: 22
+  c025   122.01 TFLOPS  128x256x32 warp 64x64x32 s4 Identity<>
+  c024   121.88 TFLOPS  128x256x32 warp 64x64x32 s3 Identity<>
+  c026   120.35 TFLOPS  128x256x32 warp 64x32x32 s3 Identity<>
+  c028   120.01 TFLOPS  128x256x32 warp 32x64x32 s3 Identity<>
+  c027   119.93 TFLOPS  128x256x32 warp 64x32x32 s4 Identity<>
+  c029   119.72 TFLOPS  128x256x32 warp 32x64x32 s4 Identity<>
+  c023   119.16 TFLOPS  128x256x32 warp 64x64x32 s2 Identity<>
+  c022   118.68 TFLOPS  256x128x32 warp 64x128x32 s3 Identity<>
+  c015   118.31 TFLOPS  256x128x32 warp 64x64x32 s2 Identity<>
+  c054   117.70 TFLOPS  256x128x64 warp 64x64x64 s2 Identity<>

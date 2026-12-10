@@ -1,0 +1,5 @@
+FP16_GEMM_TensorCore.cu(59): error: static assertion failed with "shared memory over the SM 8.6 limit"
+  static_assert(kSharedBytes <= 99 * 1024, "shared memory over the SM 8.6 limit");
+  ^
+
+1 error detected in the compilation of "FP16_GEMM_TensorCore.cu".

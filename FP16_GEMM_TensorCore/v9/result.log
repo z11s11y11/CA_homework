@@ -1,0 +1,22 @@
+== build (nvcc -Xptxas=-v) ==
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 228 registers, used 1 barriers, 388 bytes cmem[0]
+
+== main shape 8064x10752x8192, three repeats (warmup 5, iters 20) ==
+-- repeat 1
+Validation: PASS (128 samples, max abs error 0.0323873)
+Time: 11.592 ms
+Performance: 122.546 TFLOPS
+-- repeat 2
+Validation: PASS (128 samples, max abs error 0.0323873)
+Time: 11.594 ms
+Performance: 122.531 TFLOPS
+-- repeat 3
+Validation: PASS (128 samples, max abs error 0.0323873)
+Time: 11.626 ms
+Performance: 122.186 TFLOPS
+
+== course shape 20480x2048x8192 ==
+CUDA error: invalid argument
+
+== small shape sanity 2048x1920x2048 ==

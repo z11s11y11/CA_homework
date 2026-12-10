@@ -1,0 +1,45 @@
+id	cta_m	cta_n	cta_k	warps_m	warps_n	stages	raster_group	raster_order	frag_buffers	min_blocks	note
+g01	128	256	32	2	4	3	4	1	2	1	8 warps, 64x64/warp
+g02	128	256	32	2	4	4	4	1	2	1	8 warps, deeper pipeline
+g03	128	128	32	2	4	3	4	1	2	1	8 warps, 64x32/warp
+g04	128	128	32	2	4	4	4	1	2	1	8 warps
+g05	128	128	32	2	4	6	4	1	2	1	8 warps, 96 KiB
+g06	128	128	32	2	2	3	4	1	2	1	4 warps, 64x64/warp
+g07	128	128	32	2	2	4	4	1	2	1	4 warps
+g08	128	128	32	2	2	6	4	1	2	1	4 warps, 96 KiB
+g09	192	192	32	3	2	3	4	1	2	1	6 warps, 64x96/warp (v8 tile, K=32)
+g10	192	192	32	3	2	4	4	1	2	1	6 warps, 96 KiB
+g11	192	128	32	3	2	3	4	1	2	1	6 warps, 64x64/warp
+g12	192	128	32	3	2	4	4	1	2	1	6 warps, 80 KiB
+g13	128	192	32	2	3	4	4	1	2	1	6 warps, 64x64/warp
+g14	192	256	32	3	4	2	4	1	2	1	12 warps, 384 threads
+g15	192	256	32	3	4	3	4	1	2	1	12 warps, 84 KiB
+g16	128	256	32	2	2	3	4	1	2	1	4 warps, 64x128/warp
+g17	128	256	32	2	4	3	4	1	2	2	launch_bounds 2 CTA/SM probe
+h01	192	192	16	3	2	4	4	1	2	2	2 CTA/SM, warp 64x96, 49 KiB
+h02	192	192	16	3	2	3	4	1	2	2	36 KiB, 2 CTA/SM
+h03	128	192	16	2	3	4	4	1	2	2	40 KiB, warp 64x64, 2 CTA/SM
+h04	128	128	32	2	2	3	4	1	2	2	48 KiB, 4 warps
+h05	128	128	32	2	4	3	4	1	2	2	48 KiB, 8 warps
+h06	192	128	32	3	2	2	4	1	2	2	40 KiB
+h07	128	256	16	2	4	4	4	1	2	2	48 KiB, warp 64x64
+h08	128	256	32	2	4	2	4	1	2	2	32 KiB
+h10	192	192	32	3	2	2	4	1	2	2	48 KiB
+h11	192	192	16	3	2	5	4	1	2	1	60 KiB, 1 CTA/SM deep pipeline
+i03	128	256	64	2	4	2	4	1	2	1	96 KiB, 4 K groups per stage
+i04	192	192	64	3	2	2	4	1	2	1	96 KiB, warp 64x96
+i05	128	256	32	2	4	4	4	1	2	1	96 KiB, 4 stages
+i06	192	256	32	3	4	4	4	1	2	1	112 KiB (over limit probe)
+j01	192	192	16	2	2	4	4	1	1	2	96x96 warp, 48 KiB, 2 CTA/SM
+j02	192	192	16	2	2	4	2	1	1	2	raster 2/1
+j03	192	192	16	2	2	4	8	1	1	2	raster 8/1
+j04	192	192	16	2	2	4	4	0	1	2	raster 4/0
+j05	192	192	16	2	2	5	4	1	1	1	60 KiB, 1 CTA/SM
+j06	192	192	32	2	2	2	4	1	1	2	48 KiB, 2 CTA/SM, K=32
+j07	128	192	16	2	2	4	4	1	1	2	warp 64x96, 40 KiB
+j08	192	192	16	2	2	3	4	1	1	2	36 KiB, 3 stages
+k01	192	192	16	2	2	4	3	1	1	2	raster 3/1
+k02	192	192	16	2	2	4	5	1	1	2	raster 5/1
+k03	192	192	16	2	2	4	6	1	1	2	raster 6/1
+k04	192	192	16	4	2	4	4	1	1	2	8 warps, 48x96/warp
+k05	192	192	16	2	4	4	4	1	1	2	8 warps, 96x48/warp

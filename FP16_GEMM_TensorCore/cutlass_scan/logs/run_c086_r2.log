@@ -1,0 +1,6 @@
+Mismatch at (2987, 2466): GPU=0, reference=2.64821
+GPU: NVIDIA RTX A6000
+Kernel: CUTLASS scan tb128x192x32 warp64x64x32 stages4 swizzle0 FP16 accumulation
+Shape: 8064 x 10752 x 8192
+Time: 13.251 ms
+Performance: 107.208 TFLOPS

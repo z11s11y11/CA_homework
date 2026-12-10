@@ -1,0 +1,12 @@
+FP16_GEMM_TensorCore.cu(46): warning #177-D: variable "<unnamed>::kTileVectors" was declared but never referenced
+  constexpr int kTileVectors = kTileElements / 8;
+                ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN56_GLOBAL__N__34f42af0_23_FP16_GEMM_TensorCore_cu_853917d119fp16_gemm_v9_kernelEPK6__halfS2_PS0_iii' for 'sm_86'
+ptxas info    : Function properties for _ZN56_GLOBAL__N__34f42af0_23_FP16_GEMM_TensorCore_cu_853917d119fp16_gemm_v9_kernelEPK6__halfS2_PS0_iii
+    40 bytes stack frame, 36 bytes spill stores, 36 bytes spill loads
+ptxas info    : Used 168 registers, used 1 barriers, 40 bytes cumulative stack size, 388 bytes cmem[0]
+ptxas info    : Compile time = 147.224 mspptxas info    : 0 bytes gmem

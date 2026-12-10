@@ -1,0 +1,6 @@
+Validation: PASS (128 samples, max abs error 0.0323873)
+GPU: NVIDIA RTX A6000
+Kernel: v9 192x192x16 warps 2x2 stages 5 raster 4/1 minb1 (FP16 accumulation)
+Shape: 8064 x 10752 x 8192
+Time: 15.542 ms
+Performance: 91.403 TFLOPS

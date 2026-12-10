@@ -12,7 +12,7 @@
 | [`gem5_lab/`](./gem5_lab/) | **GEM5 Part**：x86 SE 模式下的 GEMM（128×128×80, FP32）Baseline + 软件优化 + 缓存优化 |
 | [`cuda_lab/`](./cuda_lab/) | **CUDA Part**：GEMM（20480×2048×8192, FP32）Baseline + 三种调优 + CPU 对比 + NCU 分析 |
 | [`AI4Research/`](./AI4Research/) | **AI for Research Part**：通用 GPU 算子优化 Skill + GEMM/CONV2D 双算子验证 |
-| [`FP16_GEMM_TensorCore/`](./FP16_GEMM_TensorCore/) | 选做：在 Tensor Core 上逐步优化的 FP16 GEMM（v1–v8），并与 cuBLAS、CUTLASS 对照 |
+| [`FP16_GEMM_TensorCore/`](./FP16_GEMM_TensorCore/) | **Tensor Core 选做**：FP16 GEMM 自研 v1–v9，含 CUTLASS 115 个配置的 tile 扫描、与 cuBLAS/CUTLASS 的受控对比 |
 | [`gem-5/`](./gem-5/) | gem5 模拟器源码，含环境配置、Hello World 验证与运行说明（见 [`gem-5/README.md`](./gem-5/README.md)） |
 | [`docs/`](./docs/) | 课程实验指导与实验要求的 Markdown 版（便于检索、复制代码） |
 
@@ -48,6 +48,9 @@ RTX A6000（SM 8.6），CUDA 12.8，`M=20480, N=2048, K=8192`，FP32。
 CPU 朴素实现 53.3 s / 12.89 GFLOPS，GPU Baseline 相对 CPU 加速 166.4×。
 NCU 分析见 [`cuda_lab/ncu_summary.md`](./cuda_lab/ncu_summary.md)。
 
+> 注意：这一部分是 **FP32 + CUDA Core（FMA）**，**没有使用 Tensor Core**。
+> 用 Tensor Core 的 FP16 实现在下面的 `FP16_GEMM_TensorCore/`。
+
 复现：`cd cuda_lab && ./run_all.sh`
 
 ### AI for Research Part（[`AI4Research/`](./AI4Research/)）
@@ -62,6 +65,34 @@ v1.0.0 通用算子优化 Skill（`skill/SKILL.md` + 5 个辅助脚本），用*
 完整分析见 [`AI4Research/results/skill_validation.md`](./AI4Research/results/skill_validation.md)。
 
 复现：`bash AI4Research/reproduce_all.sh`
+
+### Tensor Core 选做（[`FP16_GEMM_TensorCore/`](./FP16_GEMM_TensorCore/)）
+
+FP16 GEMM，`mma.sync.m16n8k16` / WMMA，自研从 v1（WMMA 基线）演进到 v9（192×192 CTA、96×96/warp、
+6×6 双向分组光栅、`launch_bounds(128,2)`、228 regs / 0 spill / 2 CTA/SM）。
+
+对 CUTLASS 4.4.2 的 2.x device GEMM 做了 **115 个配置的 tile 扫描**（threadblock tile × warp tile ×
+stage × 光栅 × 累加类型），86 个配置通过校验。主形状 `8064×10752×8192` 上的受控对比
+（同进程、交替 3 轮、每轮 warmup 5 + iters 20）：
+
+| 实现 | TFLOPS (mean) | 相对最优 | 备注 |
+| --- | ---: | ---: | --- |
+| CUTLASS 最优 `128×256×32` / 4 stage / 分组光栅 | **127.88** | 100% | 比 CUTLASS 默认配置高 16.3% |
+| cuBLAS（`CUBLAS_COMPUTE_16F`） | 126.81 | 99.2% | |
+| **自研 v9** | **122.70** | **96.0%** | 相对 v8 +1.44% |
+| 自研 v8 | 120.96 | 94.6% | |
+| CUTLASS 默认 `256×128×32` / 3 stage | 109.99 | 86.0% | |
+
+课程形状 `20480×2048×8192`：CUTLASS 最优 127.67、cuBLAS 126.74；自研 192 宽版本因
+`N % 192 != 0` 不支持该形状，改用 128×256 几何（v9wide）为 98.53。
+NCU 显示 v9 与最优 CUTLASS 的 4% 差距全部来自 `__syncthreads` 的 barrier stall
+（8.9% vs 0.7%），四者的「TFLOPS ÷ Tensor 管线利用率」都约为 132 TFLOPS 的硬件上限。
+
+详见 [`FP16_GEMM_TensorCore/README.md`](./FP16_GEMM_TensorCore/README.md)、
+[`cutlass_scan/scan_results.md`](./FP16_GEMM_TensorCore/cutlass_scan/scan_results.md)、
+[`bench_compare/comparison.md`](./FP16_GEMM_TensorCore/bench_compare/comparison.md)。
+
+复现：`cd FP16_GEMM_TensorCore/bench_compare && ./run_compare.sh`（扫描见 `cutlass_scan/scan.sh`）
 
 ## 大作业材料
 
@@ -80,6 +111,7 @@ v1.0.0 通用算子优化 Skill（`skill/SKILL.md` + 5 个辅助脚本），用*
 8× NVIDIA RTX A6000（SM 8.6），CUDA 12.8，Nsight Compute 2025.1，gcc 13.3，Python 3.12。
 
 - CUDA 部分与 AI Skill 部分使用 CUDA 12.8、`-arch=sm_86`，未开启 `--use_fast_math`。
+- Tensor Core 部分另用 CUTLASS 4.4.2（`/home/zhangshuyi/cutlass` 的 2.x device GEMM API）与 cuBLAS。
 - gem5 部分使用 gem5 25.1.0.1 的 `build/ALL/gem5.opt`；被测程序用
   `gcc -O2 -fno-tree-vectorize -static` 编译（`-static` 为 SE 模式要求，
   关闭自动向量化是为了隔离访存行为的影响，理由见 [`gem5_lab/README.md`](./gem5_lab/README.md)）。

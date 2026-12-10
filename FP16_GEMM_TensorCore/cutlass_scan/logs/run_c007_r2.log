@@ -1,0 +1,6 @@
+Validation: PASS (128 samples, max abs error 0.0323873)
+GPU: NVIDIA RTX A6000
+Kernel: CUTLASS scan tb128x128x32 warp32x64x32 stages4 swizzle0 FP16 accumulation
+Shape: 8064 x 10752 x 8192
+Time: 18.782 ms
+Performance: 75.634 TFLOPS
